@@ -1,6 +1,7 @@
 package pro.flysafe.sms;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.View;
@@ -34,7 +35,10 @@ public class HelpActivity extends AppCompatActivity {
         Button location = findViewById(R.id.openLocationSettings);
 
         battery.setOnClickListener(v -> openBatterySettings());
-        location.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)));
+        location.setOnClickListener(v -> startActivity(new Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null))));
+        findViewById(R.id.openPrivacyPolicy).setOnClickListener(v ->
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Util.API_ENDPOINT + "/privacy/"))));
     }
 
     @Override

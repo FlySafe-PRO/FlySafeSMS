@@ -31,8 +31,7 @@ import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.android.material.switchmaterial.SwitchMaterial;
+import androidx.recyclerview.widget.ConcatAdapter;
 
 import org.json.JSONArray;
 
@@ -53,7 +52,7 @@ public class FriendsFragment extends Fragment {
     private FriendAdapter adapter;
     private RequestQueue queue;
     private SwipeRefreshLayout swipeRefreshLayout;
-    private FloatingActionButton addFriendFab;
+    private SetupAdapter setup;
 
     @Nullable
     @Override
@@ -61,16 +60,6 @@ public class FriendsFragment extends Fragment {
         View root = inflater.inflate(R.layout.fragment_friends, container, false);
         Context ctx = root.getContext();
         queue = Volley.newRequestQueue(ctx);
-
-        SwitchMaterial smsEnabled = root.findViewById(R.id.smsEnabledSwitch);
-        SwitchMaterial smsRoaming = root.findViewById(R.id.smsRoamingSwitch);
-
-        // SMS auto-reply toggles are local preferences (used by SmsReceiver).
-        smsEnabled.setChecked(Util.getBoolean(ctx, "pref_sms_loc", true));
-        smsRoaming.setChecked(Util.getBoolean(ctx, "pref_sms_roaming", true));
-
-        smsEnabled.setOnCheckedChangeListener((buttonView, isChecked) -> Util.save(ctx, "pref_sms_loc", isChecked));
-        smsRoaming.setOnCheckedChangeListener((buttonView, isChecked) -> Util.save(ctx, "pref_sms_roaming", isChecked));
 
         RecyclerView list = root.findViewById(R.id.friendsList);
         list.setLayoutManager(new LinearLayoutManager(ctx));
@@ -87,14 +76,12 @@ public class FriendsFragment extends Fragment {
                 friend -> confirmRemoveFriend(ctx, friend),
                 friend -> showFriendDialog(ctx, friend)
         );
-        list.setAdapter(adapter);
+        setup = new SetupAdapter(v -> openSearchDialog(ctx, root));
+        list.setAdapter(new ConcatAdapter(setup, adapter));
         attachSwipeToDelete(list);
 
         swipeRefreshLayout = root.findViewById(R.id.swipeRefresh);
         swipeRefreshLayout.setOnRefreshListener(this::refreshFriends);
-
-        addFriendFab = root.findViewById(R.id.addFriendFab);
-        addFriendFab.setOnClickListener(view -> openSearchDialog(ctx, root));
 
         applyWindowInsets(root);
 
@@ -214,6 +201,8 @@ public class FriendsFragment extends Fragment {
         View layout = LayoutInflater.from(ctx).inflate(R.layout.dialog_search, root.findViewById(R.id.friendsRoot), false);
         AlertDialog dialog = new AlertDialog.Builder(ctx)
                 .setTitle(R.string.find_people)
+                .setMessage(R.string.directory_info)
+                .setNeutralButton(R.string.directory_code, (d, which) -> setup.invite(ctx))
                 .setView(layout)
                 .create();
         dialog.show();
@@ -279,7 +268,7 @@ public class FriendsFragment extends Fragment {
     }
 
     private void applyWindowInsets(View root) {
-        // Apply system bar insets to the fragment content and FAB.
+        // Apply system bar insets to the fragment content.
         ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
             int[] initial = (int[]) view.getTag(R.id.initial_padding);
             if (initial == null) {
@@ -305,22 +294,12 @@ public class FriendsFragment extends Fragment {
             return insets;
         });
 
-        ViewCompat.setOnApplyWindowInsetsListener(addFriendFab, (view, insets) -> {
-            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
-            int[] initial = (int[]) view.getTag(R.id.initial_margin);
-            if (initial == null) {
-                initial = new int[] { params.leftMargin, params.topMargin, params.rightMargin, params.bottomMargin };
-                view.setTag(R.id.initial_margin, initial);
-            }
+    }
 
-            int insetRight = insets.getInsets(WindowInsetsCompat.Type.systemBars()).right;
-            int insetBottom = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom;
-
-            params.rightMargin = initial[2] + insetRight;
-            params.bottomMargin = initial[3] + insetBottom;
-            view.setLayoutParams(params);
-            return insets;
-        });
+    @Override
+    public void onResume() {
+        super.onResume();
+        setup.notifyItemChanged(0);
     }
 
     private void attachSwipeToDelete(RecyclerView list) {
@@ -333,8 +312,8 @@ public class FriendsFragment extends Fragment {
         ItemTouchHelper.SimpleCallback callback = new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT) {
             @Override
             public int getMovementFlags(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
-                int position = viewHolder.getAdapterPosition();
-                if (adapter.isHeaderPosition(position)) {
+                int position = viewHolder.getBindingAdapterPosition();
+                if (viewHolder.getBindingAdapter() != adapter || adapter.isHeaderPosition(position)) {
                     return makeMovementFlags(0, 0);
                 }
                 return makeMovementFlags(0, ItemTouchHelper.LEFT);
@@ -347,7 +326,7 @@ public class FriendsFragment extends Fragment {
 
             @Override
             public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
-                int position = viewHolder.getAdapterPosition();
+                int position = viewHolder.getBindingAdapterPosition();
                 if (position == RecyclerView.NO_POSITION) {
                     return;
                 }

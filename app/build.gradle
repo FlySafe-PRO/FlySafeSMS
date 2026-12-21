@@ -18,8 +18,8 @@ android {
         applicationId "pro.flysafe.sms"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 10202
-        versionName "1.2.2"
+        versionCode 10205
+        versionName "1.2.4"
     }
 
     buildTypes {
@@ -41,6 +41,7 @@ android {
 }
 
 dependencies {
+    testImplementation "junit:junit:4.13.2"
     implementation 'androidx.appcompat:appcompat:1.7.1'
     implementation 'com.google.android.material:material:1.14.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
