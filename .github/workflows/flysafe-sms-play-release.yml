@@ -10,6 +10,8 @@ permissions:
 
 jobs:
   build:
+    # Build 10205 was already uploaded by Play workflow run 50844389811.
+    if: github.event_name != 'release' || github.event.release.tag_name != '1.2.4'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

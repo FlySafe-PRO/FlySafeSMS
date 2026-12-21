@@ -18,7 +18,16 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
+
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Build release APK
         run: |
@@ -29,7 +38,9 @@ jobs:
           export FLYSAFE_SMS_KEYSTORE_PASSWORD="${{ secrets.FLYSAFE_SMS_KEYSTORE_PASSWORD }}"
           export FLYSAFE_SMS_KEY_ALIAS="${{ secrets.FLYSAFE_SMS_KEY_ALIAS }}"
           export FLYSAFE_SMS_KEY_PASSWORD="${{ secrets.FLYSAFE_SMS_KEY_PASSWORD }}"
-          ./gradlew :app:assembleRelease
+          # Use Google's Maven Central mirror to avoid shared-runner rate limits.
+          sed -i 's#mavenCentral()#maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }#g' build.gradle
+          ./gradlew :app:testDebugUnitTest :app:assembleRelease
 
       - name: Upload APK to Release
         env:
