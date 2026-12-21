@@ -4,7 +4,7 @@ FlySafeSMS lets trusted contacts request a paragliding pilot’s location by SMS
 
 ## Download APK
 <p>
-  <a href="https://github.com/jeancaffou/FlySafeSMS/releases/latest">
+  <a href="https://github.com/FlySafe-PRO/FlySafeSMS/releases/latest">
     <img alt="Download FlySafeSMS APK" src="https://img.shields.io/badge/Download-APK-brightgreen?style=for-the-badge" />
   </a>
 </p>
@@ -52,9 +52,11 @@ Logcat tag is `FlySafeSMS`. The app logs rejected requests, missing location fix
 Open in Android Studio and run `assembleDebug` or `assembleRelease`.
 
 ## Automatic Releases (GitHub)
-Run the Play workflow manually to build a signed bundle and upload an internal draft. Production promotion is separate. Releases are built automatically when a GitHub Release is **published**. The workflow:
+Publish a GitHub release from the versioned commit to attach the signed APK and upload the AAB to Google Play as an internal draft. Production promotion is separate. A push to master alone does not publish. A manual Play workflow run builds and saves the signed bundle without submitting it to Play.
+
+The APK workflow:
 - Runs on `release.published`
-- Checks out the repo and sets up JDK 17
+- Checks out the repo and sets up JDK 21
 - Decodes secrets for `google-services.json` and the signing keystore
 - Builds a signed release APK with `:app:assembleRelease`
 - Uploads the generated APK(s) to the GitHub Release assets
