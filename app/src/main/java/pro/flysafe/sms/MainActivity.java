@@ -81,6 +81,16 @@ public class MainActivity extends AppCompatActivity implements ReadinessCheck.Fi
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.action_settings) {
+            ReplySettingsDialog.show(this, () -> {
+                androidx.fragment.app.Fragment fragment =
+                        getSupportFragmentManager().findFragmentById(R.id.fragmentContainer);
+                if (fragment instanceof FriendsFragment) {
+                    ((FriendsFragment) fragment).refreshStatus();
+                }
+            });
+            return true;
+        }
         if (item.getItemId() == R.id.action_help) {
             startActivity(new Intent(this, HelpActivity.class));
             return true;

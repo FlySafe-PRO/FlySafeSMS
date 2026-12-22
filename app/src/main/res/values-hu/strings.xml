@@ -64,7 +64,6 @@
     <string name="friends_status_sharing_my_location">Lekérheti a helyzetedet</string>
     <string name="friends_status_shared_with_me">Koppints a helyzete lekéréséhez · A tiédet nem kérheti le</string>
     <string name="friends_status_no_sharing">Nincs megosztás · Kapcsold be a kapcsolót, hogy lekérhesse a helyzetedet</string>
-    <string name="access_title">Ki kérheti le a helyzetemet?</string>
     <string name="code_title">Privát kód (bárki, bármilyen telefonról)</string>
     <string name="code_body">Csak neked kell a FlySafe SMS. Oszd meg a lekérő sort valakivel, akiben megbízol. Ő pontosan ezt a sort küldi el normál SMS-ben a számodra, bármilyen telefonról.</string>
     <string name="code_warning">Akinél megvan egy másolat, akárhányszor lekérheti a helyzetedet. Tartsd titokban. A kód visszavonása minden másolatot letilt.</string>
@@ -94,22 +93,12 @@
     <string name="sms_request_lkl_desc">A telefonja azonnal válaszol az utolsó pozícióval, amit ismer. Gyorsabb, de az adat percekkel vagy órákkal korábbi is lehet. Mindig nézd meg a válaszban a TIME értéket.</string>
     <string name="sms_request_note">Az SMS-appod egy kódolt üzenettel nyílik meg. Küldd el változtatás nélkül normál SMS-ként, ne RCS-ként, chatként vagy WhatsAppon. A másik telefon csak akkor válaszol, ha Android telefon FlySafe SMS-sel, a válaszok be vannak kapcsolva, a helyadatok engedélye „Mindig engedélyezett”, és van térerő. iPhone nem tud válaszolni. SMS-díj felmerülhet.</string>
 
-    <string name="access_body">Senki sem kérheti le a helyzetedet, amíg nem engedélyezed. Két mód van, mindkettőt használhatod:\n• FlySafe-barátok: FlySafe-fiókkal rendelkezőknek. Te is lekérheted az ő helyzetüket.\n• Privát kód: bárkinek, bármilyen telefonról. Csak neked kell ez az app.</string>
     <string name="friends_same_as_flysafe">Ez a kapcsoló ugyanaz a beállítás, mint az „Osszam meg a helyzetemet” a FlySafe appban, így ott is látják az élő helyzetedet, amikor megosztod a FlySafe-ben.</string>
-    <string name="friends_empty">Még nincsenek FlySafe-barátaid. Kezdéshez koppints a Barát hozzáadása gombra.</string>
     <string name="code_active_label">A lekérő sorod. A másik személy pontosan ezt a szöveget küldi SMS-ben a számodra:</string>
 
     <string name="how_title">Így működik a FlySafe SMS</string>
-    <string name="how_steps">1. Valaki, akit engedélyeztél, egy speciális helyzetlekérést küld SMS-ben a telefonodra.\n2. A FlySafe SMS ellenőrzi: egy olyan FlySafe-baráttól kell jönnie, akivel megosztasz, vagy tartalmaznia kell a privát kódodat.\n3. A telefonod automatikusan válaszol SMS-ben egy térképlinkkel a pozíciódhoz és a rögzítés idejével.\n\nInternet nem kell, csak térerő. A képernyő tetején lévő összes ellenőrzésnek rendben kell lennie.</string>
-    <string name="how_apps_title">FlySafe app vagy FlySafe SMS?</string>
-    <string name="how_apps_body">A FlySafe app (Android és iPhone) interneten keresztül térképen mutatja a barátok élő helyzetét, amíg megosztják a FlySafe-ben.\nA FlySafe SMS az internet nélküli tartalék. Ezen a telefonon válaszol az SMS-lekérésekre. A FlySafe app is tud SMS-lekérést küldeni, de válaszolni csak az Androidos FlySafe SMS tud.</string>
-    <string name="how_types_title">Friss GPS vagy utolsó ismert helyzet?</string>
-    <string name="how_types_body">Friss GPS: a telefon új pozíciót keres, ez legfeljebb 2 percig tart.\nUtolsó ismert: azonnali válasz a telefon által utoljára ismert pozícióval, ami régi is lehet.\nMinden válasz tartalmazza a pozíció rögzítésének idejét.</string>
-    <string name="how_more">A teljes útmutató elolvasása</string>
 
-    <string name="status_ready">A telefonod készen áll a válaszra</string>
     <string name="status_not_ready">A telefonod most NEM fog válaszolni</string>
-    <string name="status_fix_below">Javítsd ki a lenti hibákat, aztán repülés előtt próbáld ki egy baráttal.</string>
     <string name="check_ok_title">Készen áll a válaszra</string>
     <string name="check_ok_body">Minden szükséges beállítás rendben van. A válaszok akkor is működnek, ha az app be van zárva és a képernyő le van zárva. Repülés előtt próbáld ki egy baráttal.</string>
     <string name="check_no_sms_title">Ez az eszköz nem tud SMS-t fogadni</string>
@@ -157,4 +146,8 @@
     <string name="help_phone_body">A FlySafe-barátoknak szóló lekérések a FlySafe-profiljukban szereplő telefonszámra mennek. Tartsd naprakészen a saját számodat, hogy a barátaid elérjenek. A menüben a Telefonszámom pontnál módosíthatod.\n\nA válaszok mindig arra a számra mennek vissza, amelyről a lekérés érkezett.</string>
     <string name="help_test_title">8. Próbáld ki repülés előtt</string>
     <string name="help_test_body">Kérj meg egy barátot, hogy kérje le a helyzetedet, miközben a FlySafe SMS be van zárva és a képernyőd le van zárva. Ha néhány percen belül nem jön válasz, nyisd meg a FlySafe SMS-t, és javítsd ki a képernyő tetején lévő figyelmeztetéseket.</string>
+    <string name="settings_title">Válaszbeállítások</string>
+    <string name="friends_hint">Kapcsold be a kapcsolót, hogy egy barátod lekérhesse a helyzetedet. Koppints egy barátra az ő helyzete lekéréséhez.</string>
+    <string name="code_row_off">Kikapcsolva. FlySafe nélküli ismerőseidnek: egy titkos sort küldenek a számodra.</string>
+    <string name="code_row_on">Bekapcsolva. Bárki, akinél megvan a lekérő sorod, lekérheti a helyzetedet.</string>
 </resources>

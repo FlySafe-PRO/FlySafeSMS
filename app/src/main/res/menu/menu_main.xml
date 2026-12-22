@@ -2,6 +2,11 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/action_settings"
+        android:title="@string/settings_title"
+        android:orderInCategory="5"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_help"
         android:title="@string/help_how_to"
         android:orderInCategory="10"

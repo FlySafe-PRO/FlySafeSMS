@@ -53,6 +53,7 @@ public class FriendsFragment extends Fragment {
     private RequestQueue queue;
     private SwipeRefreshLayout swipeRefreshLayout;
     private SetupAdapter setup;
+    private FooterAdapter footer;
 
     @Nullable
     @Override
@@ -81,7 +82,8 @@ public class FriendsFragment extends Fragment {
                 ((ReadinessCheck.Fixer) getActivity()).fix(action);
             }
         });
-        list.setAdapter(new ConcatAdapter(setup, adapter));
+        footer = new FooterAdapter(this::refreshStatus);
+        list.setAdapter(new ConcatAdapter(setup, adapter, footer));
         attachSwipeToDelete(list);
 
         swipeRefreshLayout = root.findViewById(R.id.swipeRefresh);
@@ -235,7 +237,7 @@ public class FriendsFragment extends Fragment {
         AlertDialog dialog = new AlertDialog.Builder(ctx)
                 .setTitle(R.string.find_people)
                 .setMessage(R.string.directory_info)
-                .setNeutralButton(R.string.directory_code, (d, which) -> setup.invite(ctx))
+                .setNeutralButton(R.string.directory_code, (d, which) -> CodeDialog.invite(ctx, this::refreshStatus))
                 .setView(layout)
                 .create();
         dialog.show();
@@ -332,7 +334,13 @@ public class FriendsFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
+        refreshStatus();
+    }
+
+    /** Re-runs the readiness check and private code state after settings may have changed. */
+    void refreshStatus() {
         setup.notifyItemChanged(0);
+        footer.notifyItemChanged(0);
     }
 
     private void attachSwipeToDelete(RecyclerView list) {

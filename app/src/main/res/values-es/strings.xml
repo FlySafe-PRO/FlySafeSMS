@@ -64,7 +64,6 @@
     <string name="friends_status_sharing_my_location">Puede solicitar tu ubicación</string>
     <string name="friends_status_shared_with_me">Toca para solicitar su ubicación · No puede solicitar la tuya</string>
     <string name="friends_status_no_sharing">Sin compartir · Activa el interruptor para que pueda solicitar tu ubicación</string>
-    <string name="access_title">¿Quién puede solicitar mi ubicación?</string>
     <string name="code_title">Código privado (cualquier persona, cualquier teléfono)</string>
     <string name="code_body">Solo tú necesitas FlySafe SMS. Comparte la línea de solicitud con alguien de confianza. Esa persona envía exactamente esa línea a tu número como un SMS normal, desde cualquier teléfono.</string>
     <string name="code_warning">Cualquiera que tenga una copia puede obtener tu ubicación una y otra vez. Mantenlo en privado. Al revocar el código, dejan de funcionar todas las copias.</string>
@@ -94,22 +93,12 @@
     <string name="sms_request_lkl_desc">Su teléfono responde al instante con la última posición que recuerda. Es más rápido, pero puede tener minutos u horas de antigüedad. Comprueba siempre TIME en la respuesta.</string>
     <string name="sms_request_note">Tu app de SMS se abre con un mensaje codificado. Envíalo sin cambios como un SMS normal, no por RCS, chat ni WhatsApp. Su teléfono solo responde si es un Android con FlySafe SMS, respuestas activadas, ubicación en «Permitir todo el tiempo» y cobertura móvil. Los iPhone no pueden responder. Pueden aplicarse cargos por SMS.</string>
 
-    <string name="access_body">Nadie puede solicitar tu ubicación hasta que se lo permitas. Hay dos formas y puedes usar ambas:\n• Amigos de FlySafe: para personas con cuenta de FlySafe. Tú también puedes solicitar su ubicación.\n• Código privado: para cualquier persona con cualquier teléfono. Solo tú necesitas esta app.</string>
     <string name="friends_same_as_flysafe">El interruptor es el mismo ajuste que «Compartir mi ubicación» en la app FlySafe, así que también les permite ver allí tu ubicación en directo siempre que la compartas en FlySafe.</string>
-    <string name="friends_empty">Aún no tienes amigos de FlySafe. Toca Añadir amigo para empezar.</string>
     <string name="code_active_label">Tu línea de solicitud. La otra persona envía exactamente este texto a tu número por SMS:</string>
 
     <string name="how_title">Cómo funciona FlySafe SMS</string>
-    <string name="how_steps">1. Alguien a quien has dado permiso envía a tu teléfono una solicitud de ubicación especial por SMS.\n2. FlySafe SMS la comprueba: debe venir de un amigo de FlySafe con quien compartes o contener tu código privado.\n3. Tu teléfono responde automáticamente por SMS con un enlace de mapa a tu posición y la hora en que se registró.\n\nNo necesitas internet, solo cobertura móvil. Todas las comprobaciones de la parte superior de esta pantalla deben estar bien.</string>
-    <string name="how_apps_title">¿App FlySafe o FlySafe SMS?</string>
-    <string name="how_apps_body">La app FlySafe (Android y iPhone) muestra en un mapa la ubicación en directo de tus amigos a través de internet, mientras la compartan en FlySafe.\nFlySafe SMS es el respaldo sin internet. Responde a las solicitudes por SMS en este teléfono. La app FlySafe puede enviar solicitudes por SMS, pero solo FlySafe SMS en Android puede responderlas.</string>
-    <string name="how_types_title">¿GPS actual o última ubicación conocida?</string>
-    <string name="how_types_body">GPS actual: el teléfono busca una posición nueva, lo que tarda hasta 2 minutos.\nÚltima conocida: respuesta inmediata con la última posición que recuerda el teléfono, que puede ser antigua.\nCada respuesta incluye la hora en que se registró la posición.</string>
-    <string name="how_more">Leer la guía completa</string>
 
-    <string name="status_ready">Tu teléfono está listo para responder</string>
     <string name="status_not_ready">Tu teléfono NO responderá ahora mismo</string>
-    <string name="status_fix_below">Soluciona los problemas de abajo y haz una prueba con un amigo antes de volar.</string>
     <string name="check_ok_title">Listo para responder</string>
     <string name="check_ok_body">Todos los ajustes necesarios están bien. Las respuestas funcionan aunque la app esté cerrada y la pantalla bloqueada. Haz una prueba con un amigo antes de volar.</string>
     <string name="check_no_sms_title">Este dispositivo no puede recibir SMS</string>
@@ -157,4 +146,8 @@
     <string name="help_phone_body">Las solicitudes a amigos de FlySafe se envían al número de teléfono de su perfil de FlySafe. Mantén tu propio número correcto para que tus amigos puedan contactarte. Cámbialo desde el menú, en Mi número de teléfono.\n\nLas respuestas siempre vuelven al número que envió la solicitud.</string>
     <string name="help_test_title">8. Prueba antes de volar</string>
     <string name="help_test_body">Pide a un amigo que solicite tu ubicación mientras FlySafe SMS está cerrada y la pantalla bloqueada. Si no llega ninguna respuesta en unos minutos, abre FlySafe SMS y soluciona los avisos de la parte superior de la pantalla.</string>
+    <string name="settings_title">Ajustes de respuesta</string>
+    <string name="friends_hint">Activa el interruptor para que un amigo pueda solicitar tu ubicación. Toca a un amigo para solicitar la suya.</string>
+    <string name="code_row_off">Desactivado. Para quien no tiene FlySafe: envía una línea secreta a tu número.</string>
+    <string name="code_row_on">Activado. Cualquiera con tu línea de solicitud puede pedir tu ubicación.</string>
 </resources>

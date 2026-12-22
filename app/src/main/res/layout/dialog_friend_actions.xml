@@ -14,6 +14,8 @@
         android:paddingBottom="8dp">
 
         <TextView android:id="@+id/friendShareState" style="@style/SetupText" />
+        <TextView style="@style/SetupText" android:textSize="13sp"
+            android:textColor="@color/sms_text_secondary" android:text="@string/friends_same_as_flysafe" />
 
         <LinearLayout
             android:id="@+id/requestOptions"
