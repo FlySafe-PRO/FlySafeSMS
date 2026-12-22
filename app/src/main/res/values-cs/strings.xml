@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_emergency_title">FlySafe nouzové SMS</string>
+
+    <string name="login_title">Přihlášení</string>
+    <string name="login_email">E-mail</string>
+    <string name="login_password">Heslo</string>
+    <string name="login_button">Přihlásit se</string>
+    <string name="signin_with_google">Přihlásit se přes Google</string>
+
+    <string name="friends_title">Přátelé</string>
+    <string name="sms_settings_title">Automaticky odpovídat mojí polohou</string>
+    <string name="sms_settings_desc">Když ti někdo s tvým povolením pošle SMS žádost o polohu, telefon sám odpoví SMS, i když je aplikace zavřená a obrazovka zamčená. Mobilní data nejsou potřeba, stačí mobilní signál. SMS mohou být zpoplatněny.</string>
+    <string name="sms_roaming_title">Odpovídat i v roamingu v zahraničí</string>
+
+    <string name="error_generic">Něco se pokazilo. Zkus to prosím znovu.</string>
+    <string name="error_login">Neplatné přihlášení. Zkontroluj e-mail a heslo.</string>
+
+    <string name="sms_request_gps">Vyžádat čerstvou GPS polohu</string>
+    <string name="sms_request_lkl">Vyžádat poslední známou polohu</string>
+    <string name="sms_no_phone_set">Pro odesílání SMS žádostí přidej své telefonní číslo do profilu FlySafe.</string>
+    <string name="sms_no_friend_phone">Tento přítel nemá pro SMS žádosti propojené telefonní číslo.</string>
+    <string name="sms_friend_data_missing">Údaje o příteli jsou neúplné. Obnov seznam přátel a zkus to znovu.</string>
+    <string name="sms_enter_phone_title">Přidej své telefonní číslo</string>
+    <string name="sms_enter_phone_message">Zadej telefonní číslo s předvolbou země (například +14155552671), aby si přátelé mohli tvoji polohu vyžádat přes SMS.</string>
+    <string name="sms_enter_phone_legacy_note">Číslo v profilu pomáhá přátelům ve FlySafe posílat ti žádosti. Soukromý SMS kód funguje i bez čísla v profilu.</string>
+    <string name="sms_enter_phone_invalid">Zadej platné telefonní číslo s předvolbou země (např. +14155552671).</string>
+    <string name="add_friend">Přidat přítele</string>
+    <string name="find_people">Najít uživatele FlySafe</string>
+    <string name="search_people_hint">Zadej alespoň 3 písmena</string>
+    <string name="remove_friend">Odebrat přítele</string>
+    <string name="remove_friend_confirm">Odebrat tohoto přítele ze seznamu?</string>
+    <string name="logout">Odhlásit</string>
+    <string name="logout_confirm">Odhlášením zrušíš i svůj SMS kód. Pokračovat?</string>
+    <string name="help_how_to">Nápověda</string>
+    <string name="my_phone_number">Moje telefonní číslo</string>
+    <string name="help_title">Nápověda</string>
+    <string name="help_open_battery_settings">Otevřít nastavení optimalizace baterie</string>
+    <string name="help_open_location_settings">Otevřít oprávnění aplikace</string>
+    <string name="privacy_policy">Zásady ochrany osobních údajů</string>
+    <string name="profile_phone_saved">Telefonní číslo bylo uloženo do profilu.</string>
+    <string name="profile_phone_save_failed">Číslo se nepodařilo uložit na server. Je uloženo jen v telefonu.</string>
+    <string name="profile_phone_save_in_progress">Ukládání telefonního čísla na server…</string>
+    <string name="emergency_reply_disclosure_title">Automatické nouzové SMS odpovědi</string>
+    <string name="emergency_reply_in_progress">Zjišťování polohy pro nouzovou SMS odpověď</string>
+    <string name="emergency_reply_disclosure_body">FlySafe SMS kontroluje příchozí SMS, zda neobsahují žádosti od schválených přátel ve FlySafe nebo od kohokoli s tvým aktivním soukromým kódem. Na číslo odesílatele automaticky pošle tvoji aktuální nebo poslední známou polohu, i když je aplikace zavřená nebo se nepoužívá. Odpovědi můžeš vypnout, přítele zakázat nebo kód zrušit.</string>
+    <string name="permission_continue">Pokračovat</string>
+    <string name="permission_not_now">Teď ne</string>
+    <string name="enable_background_location">Poloha na pozadí pro nouzové odpovědi</string>
+    <string name="background_location_option">Povolit vždy</string>
+    <string name="enable_background_location_desc">Bez polohy na pozadí telefon neodpoví, když je FlySafe SMS zavřená nebo je obrazovka zamčená. Na další obrazovce vyber „%1$s“.</string>
+    <string name="update_available_title">Je k dispozici aktualizace</string>
+    <string name="update_available_message">Je k dispozici novější verze FlySafeSMS (%1$s). Máš verzi %2$s.</string>
+    <string name="update_now">Stáhnout aktualizaci</string>
+    <string name="update_later">Později</string>
+    <string name="update_download_started">Stahování APK aktualizace…</string>
+    <string name="update_download_failed">Stahování APK se nepodařilo spustit.</string>
+
+    <string name="friends_section_sharing_my_location">Mohou žádat o moji polohu</string>
+    <string name="friends_section_shared_with_me">Sdílejí se mnou polohu (klepni pro žádost)</string>
+    <string name="friends_section_no_sharing">Přátelé bez sdílení</string>
+
+    <string name="friends_status_both">Může žádat o tvoji polohu · Ty můžeš žádat také</string>
+    <string name="friends_status_sharing_my_location">Může žádat o tvoji polohu</string>
+    <string name="friends_status_shared_with_me">Klepni pro žádost o polohu · O tvoji žádat nemůže</string>
+    <string name="friends_status_no_sharing">Bez sdílení · Zapnutím přepínače povolíš žádosti o tvoji polohu</string>
+    <string name="access_title">Kdo může žádat o moji polohu?</string>
+    <string name="code_title">Soukromý kód (kdokoli, jakýkoli telefon)</string>
+    <string name="code_body">FlySafe SMS potřebuješ jen ty. Pošli řádek žádosti někomu, komu důvěřuješ. Ten pak pošle přesně tento řádek na tvoje číslo jako běžnou SMS, z jakéhokoli telefonu.</string>
+    <string name="code_warning">Kdokoli s kopií může opakovaně zjistit tvoji polohu. Drž kód v tajnosti. Zrušením kódu přestanou fungovat všechny kopie.</string>
+    <string name="code_create">Vytvořit soukromý kód</string>
+    <string name="code_local">Jeden aktivní kód, uložený aplikací FlySafe SMS jen v tomto telefonu.</string>
+    <string name="code_revoke">Zrušit kód</string>
+    <string name="code_confirm">Všechny kopie přestanou fungovat. Potom můžeš vytvořit nový kód.</string>
+    <string name="code_share">Sdílet text žádosti</string>
+    <string name="code_number">Pozvat přes telefonní číslo</string>
+    <string name="code_compose">Otevřít aplikaci SMS</string>
+    <string name="code_invite">Pokud chceš zjistit moji polohu, pošli mi SMS jen s následujícím řádkem. Nikomu ho nedávej.\n%1$s</string>
+    <string name="code_error">Soukromý kód se nepodařilo aktualizovat. Zkontroluj úložiště a zkus to znovu.</string>
+    <string name="code_no_app">Není k dispozici žádná kompatibilní aplikace pro zprávy.</string>
+    <string name="code_paused">Odpovědi jsou vypnuté. Kód bude znovu fungovat, až je zapneš.</string>
+    <string name="friends_guide">1. Klepni na Přidat přítele a vyhledej osobu podle jména. Potřebuje účet FlySafe nebo FlySafe SMS.\n2. Zapni přepínač vedle jejího jména. Teď může žádat o tvoji polohu.\n3. Pro žádost o její polohu musí i ona na svém telefonu zapnout sdílení pro tebe. Pak klepni na její jméno níže.</string>
+    <string name="directory_info">Hledej v adresáři FlySafe podle jména. Výsledky jsou registrovaní uživatelé FlySafe, ne kontakty v telefonu. Kdo nemá účet FlySafe, může místo toho použít soukromý kód.</string>
+    <string name="directory_code">Použít telefonní číslo</string>
+    <string name="friends_app">Přátelé ve FlySafe</string>
+
+    <string name="friend_default_name">Přítel</string>
+    <string name="friend_switch_desc">Povolit žádosti o moji polohu: %1$s</string>
+    <string name="friend_share_both">Sdílení funguje oběma směry: %1$s může žádat o tvoji polohu a ty o polohu této osoby.</string>
+    <string name="friend_share_incoming">Můžeš žádat o polohu osoby %1$s. Tato osoba o tvoji polohu žádat nemůže. Pokud jí to chceš povolit, zapni přepínač vedle jejího jména.</string>
+    <string name="friend_share_outgoing">%1$s může žádat o tvoji polohu. Ty o polohu této osoby žádat nemůžeš, dokud ti na svém telefonu nezapne sdílení.</string>
+    <string name="friend_share_none">Zatím žádné sdílení. Zapni přepínač u osoby %1$s, aby mohla žádat o tvoji polohu. Pro žádost o její polohu musí na svém telefonu zapnout sdílení pro tebe.</string>
+    <string name="sms_request_gps_desc">Telefon příjemce zapne GPS a až 2 minuty zkouší získat novou polohu, potom odpoví. Použij, když potřebuješ vědět, kde je teď. Pokud novou polohu nenajde, pošle poslední známou.</string>
+    <string name="sms_request_lkl_desc">Telefon příjemce hned odpoví poslední polohou, kterou si pamatuje. Je to rychlejší, ale poloha může být minuty i hodiny stará. Vždy zkontroluj TIME v odpovědi.</string>
+    <string name="sms_request_note">Otevře se aplikace SMS s kódovanou zprávou. Pošli ji beze změny jako běžnou SMS, ne jako RCS, chat nebo WhatsApp. Telefon příjemce odpoví, jen pokud je to telefon s Androidem a FlySafe SMS, má zapnuté odpovědi, polohu nastavenou na „Povolit vždy“ a mobilní signál. iPhone odpovídat nemůže. SMS mohou být zpoplatněny.</string>
+
+    <string name="access_body">Nikdo nemůže žádat o tvoji polohu, dokud mu to nepovolíš. Jsou dva způsoby a můžeš použít oba:\n• Přátelé ve FlySafe: pro lidi s účtem FlySafe. I ty můžeš žádat o jejich polohu.\n• Soukromý kód: pro kohokoli s jakýmkoli telefonem. Tuto aplikaci potřebuješ jen ty.</string>
+    <string name="friends_same_as_flysafe">Přepínač je stejné nastavení jako „Sdílet moji polohu“ v aplikaci FlySafe, takže tam tato osoba uvidí i tvoji živou polohu, kdykoli ji ve FlySafe sdílíš.</string>
+    <string name="friends_empty">Zatím nemáš žádné přátele ve FlySafe. Začni klepnutím na Přidat přítele.</string>
+    <string name="code_active_label">Tvůj řádek žádosti. Druhá osoba pošle přesně tento text SMS na tvoje číslo:</string>
+
+    <string name="how_title">Jak FlySafe SMS funguje</string>
+    <string name="how_steps">1. Někdo s tvým povolením pošle na tvůj telefon speciální SMS žádost o polohu.\n2. FlySafe SMS ji zkontroluje: musí přijít od přítele ve FlySafe, se kterým sdílíš polohu, nebo obsahovat tvůj soukromý kód.\n3. Telefon automaticky odpoví SMS s odkazem na mapu s tvojí polohou a časem, kdy byla zaznamenána.\n\nInternet není potřeba, stačí mobilní signál. Všechny kontroly nahoře na této obrazovce musí být v pořádku.</string>
+    <string name="how_apps_title">Aplikace FlySafe, nebo FlySafe SMS?</string>
+    <string name="how_apps_body">Aplikace FlySafe (Android a iPhone) ukazuje živou polohu přátel na mapě přes internet, když ji sdílejí ve FlySafe.\nFlySafe SMS je záloha bez internetu. Odpovídá na SMS žádosti v tomto telefonu. Aplikace FlySafe umí SMS žádosti posílat, ale odpovídat na ně umí jen FlySafe SMS na Androidu.</string>
+    <string name="how_types_title">Čerstvá GPS, nebo poslední známá poloha?</string>
+    <string name="how_types_body">Čerstvá GPS: telefon hledá novou polohu, což trvá až 2 minuty.\nPoslední známá: okamžitá odpověď s poslední polohou, kterou si telefon pamatuje. Může být stará.\nKaždá odpověď obsahuje čas, kdy byla poloha zaznamenána.</string>
+    <string name="how_more">Přečíst celou nápovědu</string>
+
+    <string name="status_ready">Telefon je připraven odpovídat</string>
+    <string name="status_not_ready">Telefon teď NEODPOVÍ</string>
+    <string name="status_fix_below">Oprav problémy níže a před letem to vyzkoušej s přítelem.</string>
+    <string name="check_ok_title">Připraveno k odpovědi</string>
+    <string name="check_ok_body">Všechna potřebná nastavení jsou v pořádku. Odpovědi fungují, i když je aplikace zavřená a obrazovka zamčená. Před letem to vyzkoušej s přítelem.</string>
+    <string name="check_no_sms_title">Toto zařízení nemůže přijímat SMS</string>
+    <string name="check_no_sms_body">FlySafe SMS potřebuje telefon se SIM kartou. Nainstaluj ji do telefonu, který nosíš při létání.</string>
+    <string name="check_replies_off_title">Automatické odpovědi jsou vypnuté</string>
+    <string name="check_replies_off_body">Telefon ignoruje všechny žádosti o polohu, od přátel i se soukromým kódem.</string>
+    <string name="check_replies_off_action">Zapnout odpovědi</string>
+    <string name="check_sms_permission_title">Chybí oprávnění pro SMS</string>
+    <string name="check_sms_permission_body">Bez něj FlySafe SMS nevidí příchozí žádosti a nemůže poslat tvoji polohu zpět.</string>
+    <string name="check_permission_action">Povolit oprávnění</string>
+    <string name="check_location_permission_title">Chybí oprávnění k poloze</string>
+    <string name="check_location_permission_body">Bez něj telefon nemůže odpovědět tvojí polohou. Povol polohu a pak vyber „%1$s“.</string>
+    <string name="check_background_title">Poloha není nastavena na „%1$s“</string>
+    <string name="check_background_body">Telefon NEODPOVÍ tvojí polohou, když je FlySafe SMS zavřená nebo je obrazovka zamčená, a to je přesně chvíle, kdy to potřebuješ. Otevři oprávnění k poloze a vyber „%1$s“.</string>
+    <string name="check_background_action">Opravit oprávnění k poloze</string>
+    <string name="check_background_settings_hint">Klepni na Oprávnění, pak na Poloha a vyber „%1$s“.</string>
+    <string name="check_location_off_title">Poloha je v tomto telefonu vypnutá</string>
+    <string name="check_location_off_body">Telefon nemůže zjistit svoji polohu, takže neodpoví. Zapni Polohu v nastavení Androidu.</string>
+    <string name="check_location_off_action">Zapnout polohu</string>
+    <string name="check_roaming_title">Jsi v roamingu a odpovědi v roamingu jsou vypnuté</string>
+    <string name="check_roaming_body">V zahraničí telefon ignoruje žádosti o polohu.</string>
+    <string name="check_roaming_action">Povolit odpovědi v roamingu</string>
+    <string name="check_precise_title">Přesná poloha je vypnutá</string>
+    <string name="check_precise_body">Odpovědi budou obsahovat jen přibližnou polohu, která se může lišit i o několik kilometrů. V oprávnění k poloze zapni „Použít přesnou polohu“.</string>
+    <string name="check_open_settings_action">Otevřít nastavení aplikace</string>
+    <string name="check_battery_title">Úspora baterie může blokovat odpovědi</string>
+    <string name="check_battery_body">Mnoho telefonů kvůli úspoře baterie zastavuje aplikace na pozadí. Nastav FlySafe SMS na „Neomezeno“ nebo „Neoptimalizovat“, aby mohla vždy odpovědět.</string>
+    <string name="check_battery_action">Otevřít nastavení baterie</string>
+    <string name="check_nobody_title">Zatím nikdo nemůže žádat o tvoji polohu</string>
+    <string name="check_nobody_body">Přidej přítele ve FlySafe a zapni mu sdílení, nebo níže vytvoř soukromý kód.</string>
+
+    <string name="help_apps_title">1. Aplikace FlySafe, nebo FlySafe SMS?</string>
+    <string name="help_apps_body">FlySafe (Android a iPhone) je hlavní aplikace. Když s tebou přítel sdílí polohu, vidíš ji živě na mapě FlySafe. Oba telefony k tomu potřebují mobilní data.\n\nFlySafe SMS (jen Android) je nouzová záloha pro místa bez mobilních dat. Čeká na žádosti o polohu, které přijdou přes SMS, a automaticky na ně odpoví tvojí polohou. Stačí jí mobilní signál.\n\nSMS žádost o polohu umí poslat obě aplikace. Odpovídat umí jen FlySafe SMS. iPhone na žádosti odpovídat nemůže, protože iOS nedovoluje aplikacím číst SMS. Piloti, kteří chtějí být nalezeni přes SMS, potřebují FlySafe SMS v telefonu s Androidem.</string>
+    <string name="help_access_title">2. Kdo může žádat o moji polohu?</string>
+    <string name="help_access_body">Nikdo, dokud mu to nepovolíš. Jsou dva způsoby:\n\nPřátelé ve FlySafe\n1. Klepni na Přidat přítele a vyhledej osobu podle jména. Potřebuje účet FlySafe nebo FlySafe SMS. Hledání ukazuje uživatele FlySafe, ne kontakty v telefonu.\n2. Zapni přepínač vedle jejího jména. Je to stejné nastavení jako „Sdílet moji polohu“ v aplikaci FlySafe.\n3. Sdílení funguje jedním směrem. Pro žádost o její polohu musí i ona na svém telefonu zapnout sdílení pro tebe.\n\nSoukromý kód\nVytvoř kód a pošli řádek žádosti někomu, komu důvěřuješ. Může použít jakýkoli telefon a nepotřebuje žádnou aplikaci. Kdokoli, kdo řádek má, může o tvoji polohu žádat znovu a znovu, z jakéhokoli čísla. Zrušením kódu zastavíš všechny kopie.\n\nOdebráním přítele, vypnutím jeho přepínače nebo vypnutím automatických odpovědí jeho žádosti zastavíš.</string>
+    <string name="help_request_title">3. Jak požádat o polohu?</string>
+    <string name="help_request_body">Z FlySafe SMS: klepni na přítele v seznamu „Sdílejí se mnou polohu“ a vyber typ žádosti.\nZ aplikace FlySafe: otevři přítele a klepni na „Odeslat SMS žádost o polohu“.\nSe soukromým kódem: pošli přesný řádek #FlySafeSMS na číslo pilota.\n\nOtevře se aplikace SMS s kódovanou zprávou. Pošli ji beze změny jako běžnou SMS, ne jako RCS, chat nebo WhatsApp. Odpověď přijde do běžné schránky SMS.</string>
+    <string name="help_location_types_title">4. Čerstvá GPS, nebo poslední známá poloha?</string>
+    <string name="help_location_types_body">Žádost o čerstvou GPS: telefon pilota zapne GPS a až 2 minuty zkouší získat novou polohu, potom odpoví. Pokud ji nezíská, pošle poslední známou polohu. Použij ji v nouzi.\n\nŽádost o poslední známou polohu: telefon hned odpoví nejnovější polohou, kterou si Android pamatuje. Je to rychlé, ale poloha může být minuty, hodiny i dny stará, třeba když byl telefon v kapse bez GPS.\n\nVždy zkontroluj TIME v odpovědi: ukazuje, kdy byla poloha zaznamenána. Soukromé kódy vždy žádají o čerstvou GPS polohu.</string>
+    <string name="help_permissions_title">5. Co musí být nastaveno v telefonu pilota?</string>
+    <string name="help_permissions_body">Hlavní obrazovka to vše kontroluje a při problému zobrazí žluté varování:\n• FlySafe SMS je nainstalovaná v telefonu s Androidem a SIM kartou\n• Automatické odpovědi jsou zapnuté\n• Oprávnění pro SMS je povoleno\n• Oprávnění k poloze je nastaveno na „Povolit vždy“, ne jen při používání aplikace\n• Přesná poloha je zapnutá\n• Poloha je v Androidu zapnutá\n• Optimalizace baterie je pro FlySafe SMS vypnutá (doporučeno)\n• Telefon má mobilní signál a dostatečný kredit na SMS\n• V zahraničí jsou povoleny odpovědi v roamingu\n\nBez „Povolit vždy“ telefon neodpoví, když je aplikace zavřená nebo je obrazovka zamčená.</string>
+    <string name="help_reply_title">6. Jak vypadá odpověď?</string>
+    <string name="help_reply_body" formatted="false">Odpověď je běžná SMS, například:\nhttp://maps.google.com/maps?q=46.0512%2C14.5061 ALT: 1250m SPD: 32 km/h BRG: NE ACC: 8m TIME: 2026-07-14 15:42:10\n\nKlepnutím na odkaz otevřeš polohu na mapě. ALT je nadmořská výška, SPD rychlost, BRG směr pohybu, ACC přesnost v metrech a TIME čas, kdy telefon polohu zaznamenal, podle času v telefonu pilota.\n\nPokud telefon nemá vůbec žádnou polohu, neodpoví.</string>
+    <string name="help_phone_title">7. Telefonní čísla</string>
+    <string name="help_phone_body">Žádosti přátelům ve FlySafe se posílají na telefonní číslo v jejich profilu FlySafe. Udržuj své číslo správné, aby se k tobě přátelé dostali. Změníš ho v menu přes Moje telefonní číslo.\n\nOdpovědi jdou vždy zpět na číslo, ze kterého žádost přišla.</string>
+    <string name="help_test_title">8. Před letem otestuj</string>
+    <string name="help_test_body">Požádej přítele, ať si vyžádá tvoji polohu, když je FlySafe SMS zavřená a obrazovka zamčená. Pokud během několika minut nepřijde odpověď, otevři FlySafe SMS a oprav varování nahoře na obrazovce.</string>
+</resources>

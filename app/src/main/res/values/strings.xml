@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">FlySafe SMS</string>
+    <string name="app_name" translatable="false">FlySafe SMS</string>
     <string name="login_emergency_title">FlySafe Emergency SMS</string>
 
     <string name="login_title">Sign in</string>
@@ -24,7 +24,7 @@
     <string name="sms_enter_phone_title">Add your phone number</string>
     <string name="sms_enter_phone_message">Enter your phone number with country code (for example, +14155552671) so friends can request your location by SMS.</string>
     <string name="sms_enter_phone_legacy_note">Your profile number helps FlySafe friends address their requests. A private SMS code works without a profile number.</string>
-    <string name="sms_enter_phone_hint">+123456789</string>
+    <string name="sms_enter_phone_hint" translatable="false">+123456789</string>
     <string name="sms_enter_phone_invalid">Please enter a valid phone number with country code (like +14155552671).</string>
     <string name="add_friend">Add friend</string>
     <string name="find_people">Find FlySafe users</string>

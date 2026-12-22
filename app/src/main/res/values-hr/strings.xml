@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_emergency_title">FlySafe SMS za hitne slučajeve</string>
+
+    <string name="login_title">Prijava</string>
+    <string name="login_email">E-mail</string>
+    <string name="login_password">Lozinka</string>
+    <string name="login_button">Prijavi se</string>
+    <string name="signin_with_google">Prijava putem Googlea</string>
+
+    <string name="friends_title">Prijatelji</string>
+    <string name="sms_settings_title">Automatski odgovori mojom lokacijom</string>
+    <string name="sms_settings_desc">Kad ti netko kome si to dopustio pošalje SMS zahtjev za lokaciju, tvoj telefon sam odgovori SMS-om, čak i kad je aplikacija zatvorena i zaslon zaključan. Mobilni podaci nisu potrebni, samo mobilni signal. SMS poruke se mogu naplatiti.</string>
+    <string name="sms_roaming_title">Odgovaraj i u roamingu u inozemstvu</string>
+
+    <string name="error_generic">Nešto nije u redu. Pokušaj ponovno.</string>
+    <string name="error_login">Prijava nije uspjela. Provjeri e-mail i lozinku.</string>
+
+    <string name="sms_request_gps">Zatraži novu GPS lokaciju</string>
+    <string name="sms_request_lkl">Zatraži zadnju poznatu lokaciju</string>
+    <string name="sms_no_phone_set">Za slanje SMS zahtjeva dodaj svoj broj telefona u FlySafe profil.</string>
+    <string name="sms_no_friend_phone">Ovaj prijatelj nema povezan broj telefona za SMS zahtjeve.</string>
+    <string name="sms_friend_data_missing">Podaci o prijatelju nisu potpuni. Osvježi popis prijatelja i pokušaj ponovno.</string>
+    <string name="sms_enter_phone_title">Dodaj svoj broj telefona</string>
+    <string name="sms_enter_phone_message">Unesi broj telefona s pozivnim brojem države (na primjer +385911234567) kako bi prijatelji mogli zatražiti tvoju lokaciju SMS-om.</string>
+    <string name="sms_enter_phone_legacy_note">Broj u profilu pomaže FlySafe prijateljima da ti upute zahtjeve. Privatni SMS kod radi i bez broja u profilu.</string>
+    <string name="sms_enter_phone_invalid">Unesi ispravan broj telefona s pozivnim brojem države (na primjer +385911234567).</string>
+    <string name="add_friend">Dodaj prijatelja</string>
+    <string name="find_people">Pronađi FlySafe korisnike</string>
+    <string name="search_people_hint">Unesi barem 3 slova</string>
+    <string name="remove_friend">Ukloni prijatelja</string>
+    <string name="remove_friend_confirm">Ukloniti ovog prijatelja s popisa?</string>
+    <string name="logout">Odjava</string>
+    <string name="logout_confirm">Odjavom se opoziva i tvoj SMS kod. Nastaviti?</string>
+    <string name="help_how_to">Pomoć</string>
+    <string name="my_phone_number">Moj broj telefona</string>
+    <string name="help_title">Pomoć</string>
+    <string name="help_open_battery_settings">Otvori postavke optimizacije baterije</string>
+    <string name="help_open_location_settings">Otvori dopuštenja aplikacije</string>
+    <string name="privacy_policy">Pravila privatnosti</string>
+    <string name="profile_phone_saved">Broj telefona spremljen je u tvoj profil.</string>
+    <string name="profile_phone_save_failed">Broj nije spremljen na poslužitelj. Spremljen je samo na telefonu.</string>
+    <string name="profile_phone_save_in_progress">Spremanje broja telefona na poslužitelj…</string>
+    <string name="emergency_reply_disclosure_title">Automatski SMS odgovori u hitnim slučajevima</string>
+    <string name="emergency_reply_in_progress">Traženje lokacije za hitni SMS odgovor</string>
+    <string name="emergency_reply_disclosure_body">FlySafe SMS provjerava dolazne SMS poruke i traži zahtjeve odobrenih FlySafe prijatelja ili bilo koga s tvojim aktivnim privatnim kodom. Na broj pošiljatelja automatski šalje tvoju trenutnu ili zadnju poznatu lokaciju, čak i kad je aplikacija zatvorena ili se ne koristi. Odgovore možeš isključiti, prijatelju onemogućiti pristup ili opozvati kod.</string>
+    <string name="permission_continue">Nastavi</string>
+    <string name="permission_not_now">Ne sada</string>
+    <string name="enable_background_location">Lokacija u pozadini za hitne odgovore</string>
+    <string name="background_location_option">Dopusti cijelo vrijeme</string>
+    <string name="enable_background_location_desc">Bez lokacije u pozadini telefon neće odgovarati dok je FlySafe SMS zatvoren ili je zaslon zaključan. Na sljedećem zaslonu odaberi „%1$s“.</string>
+    <string name="update_available_title">Dostupno je ažuriranje</string>
+    <string name="update_available_message">Dostupna je novija verzija FlySafeSMS (%1$s). Trenutačno imaš %2$s.</string>
+    <string name="update_now">Preuzmi ažuriranje</string>
+    <string name="update_later">Kasnije</string>
+    <string name="update_download_started">Preuzimanje APK-a ažuriranja…</string>
+    <string name="update_download_failed">Preuzimanje APK-a nije moguće pokrenuti.</string>
+
+    <string name="friends_section_sharing_my_location">Mogu zatražiti moju lokaciju</string>
+    <string name="friends_section_shared_with_me">Dijele lokaciju sa mnom (dodirni za zahtjev)</string>
+    <string name="friends_section_no_sharing">Prijatelji bez dijeljenja</string>
+
+    <string name="friends_status_both">Može zatražiti tvoju lokaciju · Ti možeš zatražiti njegovu</string>
+    <string name="friends_status_sharing_my_location">Može zatražiti tvoju lokaciju</string>
+    <string name="friends_status_shared_with_me">Dodirni za zahtjev lokacije · Ne može zatražiti tvoju</string>
+    <string name="friends_status_no_sharing">Bez dijeljenja · Uključi prekidač kako bi mogao zatražiti tvoju lokaciju</string>
+    <string name="access_title">Tko može zatražiti moju lokaciju?</string>
+    <string name="code_title">Privatni kod (bilo tko, bilo koji telefon)</string>
+    <string name="code_body">FlySafe SMS trebaš samo ti. Podijeli redak zahtjeva s nekim kome vjeruješ. On točno taj redak pošalje na tvoj broj kao običan SMS, s bilo kojeg telefona.</string>
+    <string name="code_warning">Svatko tko ima kopiju može ponovno i ponovno dobiti tvoju lokaciju. Čuvaj ga u tajnosti. Opoziv koda zaustavlja sve kopije.</string>
+    <string name="code_create">Izradi privatni kod</string>
+    <string name="code_local">Jedan aktivni kod, koji FlySafe SMS čuva samo na ovom telefonu.</string>
+    <string name="code_revoke">Opozovi kod</string>
+    <string name="code_confirm">Sve kopije prestat će raditi. Poslije možeš izraditi novi kod.</string>
+    <string name="code_share">Podijeli tekst zahtjeva</string>
+    <string name="code_number">Pozovi putem broja telefona</string>
+    <string name="code_compose">Otvori aplikaciju za SMS</string>
+    <string name="code_invite">Ako želiš zatražiti moju lokaciju, pošalji mi SMS-om samo sljedeći redak. Ne dijeli ga s drugima.\n%1$s</string>
+    <string name="code_error">Privatni kod nije moguće ažurirati. Provjeri pohranu i pokušaj ponovno.</string>
+    <string name="code_no_app">Nije dostupna nijedna kompatibilna aplikacija za poruke.</string>
+    <string name="code_paused">Odgovori su isključeni. Kod će ponovno raditi kad ih uključiš.</string>
+    <string name="friends_guide">1. Dodirni Dodaj prijatelja i potraži osobu po imenu. Treba imati FlySafe ili FlySafe SMS račun.\n2. Uključi prekidač pokraj njegova imena. Sada može zatražiti tvoju lokaciju.\n3. Da bi ti mogao zatražiti njegovu lokaciju, i on mora na svom telefonu uključiti dijeljenje za tebe. Zatim dodirni njegovo ime ispod.</string>
+    <string name="directory_info">Pretraži FlySafe imenik po imenu. Rezultati su registrirani FlySafe korisnici, a ne kontakti s tvog telefona. Netko bez FlySafe računa može umjesto toga koristiti privatni kod.</string>
+    <string name="directory_code">Koristi broj telefona</string>
+    <string name="friends_app">FlySafe prijatelji</string>
+
+    <string name="friend_default_name">Prijatelj</string>
+    <string name="friend_switch_desc">Dopusti da %1$s zatraži moju lokaciju</string>
+    <string name="friend_share_both">%1$s može zatražiti tvoju lokaciju, a ti možeš zatražiti njegovu.</string>
+    <string name="friend_share_incoming">Možeš zatražiti lokaciju prijatelja %1$s. On ne može zatražiti tvoju. Ako mu to želiš dopustiti, uključi prekidač pokraj njegova imena.</string>
+    <string name="friend_share_outgoing">%1$s može zatražiti tvoju lokaciju. Ti ne možeš zatražiti njegovu dok on na svom telefonu ne uključi dijeljenje za tebe.</string>
+    <string name="friend_share_none">Još nema dijeljenja. Uključi prekidač pokraj imena %1$s kako bi mogao zatražiti tvoju lokaciju. Da bi ti zatražio njegovu, on mora na svom telefonu uključiti dijeljenje za tebe.</string>
+    <string name="sms_request_gps_desc">Njegov telefon uključi GPS i do 2 minute pokušava dobiti novu poziciju, a zatim odgovori. Koristi ovo kad moraš znati gdje je sada. Ako nova pozicija nije pronađena, šalje zadnju poznatu.</string>
+    <string name="sms_request_lkl_desc">Njegov telefon odmah odgovori zadnjom pozicijom koju pamti. Brže je, ali pozicija može biti stara minutama ili satima. U odgovoru uvijek provjeri TIME.</string>
+    <string name="sms_request_note">Otvorit će se aplikacija za SMS s kodiranom porukom. Pošalji je nepromijenjenu kao običan SMS, a ne kao RCS, chat ili WhatsApp. Telefon odgovara samo ako je Android telefon s aplikacijom FlySafe SMS, uključenim odgovorima, lokacijom postavljenom na „Dopusti cijelo vrijeme“ i mobilnim signalom. iPhone ne može odgovoriti. SMS poruke se mogu naplatiti.</string>
+
+    <string name="access_body">Nitko ne može zatražiti tvoju lokaciju dok mu to ne dopustiš. Postoje dva načina, a možeš koristiti oba:\n• FlySafe prijatelji: za osobe s FlySafe računom. I ti možeš zatražiti njihovu lokaciju.\n• Privatni kod: za bilo koga s bilo kojim telefonom. Ovu aplikaciju trebaš samo ti.</string>
+    <string name="friends_same_as_flysafe">Prekidač je ista postavka kao „Dijeli moju lokaciju“ u aplikaciji FlySafe, pa prijatelj ondje vidi i tvoju lokaciju uživo kad god je dijeliš u FlySafeu.</string>
+    <string name="friends_empty">Još nemaš FlySafe prijatelja. Za početak dodirni Dodaj prijatelja.</string>
+    <string name="code_active_label">Tvoj redak zahtjeva. Druga osoba šalje točno ovaj tekst na tvoj broj SMS-om:</string>
+
+    <string name="how_title">Kako radi FlySafe SMS</string>
+    <string name="how_steps">1. Netko kome si to dopustio pošalje tvom telefonu poseban SMS zahtjev za lokaciju.\n2. FlySafe SMS ga provjeri: mora doći od FlySafe prijatelja s kojim dijeliš lokaciju ili sadržavati tvoj privatni kod.\n3. Tvoj telefon automatski odgovori SMS-om s poveznicom na tvoju poziciju na karti i vremenom kad je zabilježena.\n\nInternet nije potreban, samo mobilni signal. Sve provjere na vrhu ovog zaslona moraju biti u redu.</string>
+    <string name="how_apps_title">Aplikacija FlySafe ili FlySafe SMS?</string>
+    <string name="how_apps_body">Aplikacija FlySafe (Android i iPhone) putem interneta prikazuje lokaciju prijatelja uživo na karti dok je dijele u FlySafeu.\nFlySafe SMS je rezerva bez interneta. Na ovom telefonu odgovara na SMS zahtjeve. Aplikacija FlySafe može slati SMS zahtjeve, ali samo FlySafe SMS na Androidu može na njih odgovoriti.</string>
+    <string name="how_types_title">Nova GPS ili zadnja poznata lokacija?</string>
+    <string name="how_types_body">Nova GPS lokacija: telefon traži novu poziciju, što traje do 2 minute.\nZadnja poznata: trenutačan odgovor sa zadnjom pozicijom koju telefon pamti, a koja može biti stara.\nSvaki odgovor sadrži vrijeme kad je pozicija zabilježena.</string>
+    <string name="how_more">Pročitaj cijeli vodič</string>
+
+    <string name="status_ready">Tvoj telefon je spreman odgovoriti</string>
+    <string name="status_not_ready">Tvoj telefon trenutačno NEĆE odgovoriti</string>
+    <string name="status_fix_below">Riješi probleme ispod, a zatim prije leta testiraj s prijateljem.</string>
+    <string name="check_ok_title">Spremno za odgovor</string>
+    <string name="check_ok_body">Sve potrebne postavke su u redu. Odgovori rade čak i kad je aplikacija zatvorena i zaslon zaključan. Prije leta testiraj s prijateljem.</string>
+    <string name="check_no_sms_title">Ovaj uređaj ne može primati SMS</string>
+    <string name="check_no_sms_body">FlySafe SMS treba telefon sa SIM karticom. Instaliraj ga na telefon koji nosiš kad letiš.</string>
+    <string name="check_replies_off_title">Automatski odgovori su isključeni</string>
+    <string name="check_replies_off_body">Tvoj telefon zanemaruje sve zahtjeve za lokaciju, i od prijatelja i putem privatnih kodova.</string>
+    <string name="check_replies_off_action">Uključi odgovore</string>
+    <string name="check_sms_permission_title">Nedostaje dopuštenje za SMS</string>
+    <string name="check_sms_permission_body">Bez njega FlySafe SMS ne vidi dolazne zahtjeve i ne može poslati tvoju lokaciju.</string>
+    <string name="check_permission_action">Odobri dopuštenja</string>
+    <string name="check_location_permission_title">Nedostaje dopuštenje za lokaciju</string>
+    <string name="check_location_permission_body">Bez njega tvoj telefon ne može odgovoriti tvojom lokacijom. Dopusti lokaciju, a zatim odaberi „%1$s“.</string>
+    <string name="check_background_title">Lokacija nije postavljena na „%1$s“</string>
+    <string name="check_background_body">Tvoj telefon NEĆE odgovoriti tvojom lokacijom dok je FlySafe SMS zatvoren ili je zaslon zaključan, a upravo tada ti to treba. Otvori dopuštenje za lokaciju i odaberi „%1$s“.</string>
+    <string name="check_background_action">Popravi dopuštenje za lokaciju</string>
+    <string name="check_background_settings_hint">Dodirni Dopuštenja, zatim Lokacija i odaberi „%1$s“.</string>
+    <string name="check_location_off_title">Lokacija je isključena na ovom telefonu</string>
+    <string name="check_location_off_body">Tvoj telefon ne može odrediti svoju poziciju pa neće odgovoriti. Uključi Lokaciju u postavkama Androida.</string>
+    <string name="check_location_off_action">Uključi lokaciju</string>
+    <string name="check_roaming_title">U roamingu si, a odgovori u roamingu su isključeni</string>
+    <string name="check_roaming_body">Tvoj telefon u inozemstvu zanemaruje zahtjeve za lokaciju.</string>
+    <string name="check_roaming_action">Dopusti odgovore u roamingu</string>
+    <string name="check_precise_title">Precizna lokacija je isključena</string>
+    <string name="check_precise_body">Odgovori će sadržavati samo približnu poziciju koja može odstupati nekoliko kilometara. U dopuštenju za lokaciju uključi „Upotrijebi preciznu lokaciju“.</string>
+    <string name="check_open_settings_action">Otvori postavke aplikacije</string>
+    <string name="check_battery_title">Štednja baterije može blokirati odgovore</string>
+    <string name="check_battery_body">Mnogi telefoni zaustavljaju aplikacije u pozadini radi štednje baterije. Postavi FlySafe SMS na „Neograničeno“ ili „Nemoj optimizirati“ kako bi uvijek mogao odgovoriti.</string>
+    <string name="check_battery_action">Otvori postavke baterije</string>
+    <string name="check_nobody_title">Još nitko ne može zatražiti tvoju lokaciju</string>
+    <string name="check_nobody_body">Dodaj FlySafe prijatelja i uključi mu dijeljenje ili ispod izradi privatni kod.</string>
+
+    <string name="help_apps_title">1. Aplikacija FlySafe ili FlySafe SMS?</string>
+    <string name="help_apps_body">FlySafe (Android i iPhone) je glavna aplikacija. Kad prijatelj dijeli svoju lokaciju s tobom, vidiš je uživo na FlySafe karti. Za to oba telefona trebaju mobilne podatke.\n\nFlySafe SMS (samo Android) je rezerva za hitne slučajeve na mjestima bez mobilnih podataka. Čeka zahtjeve za lokaciju koji stižu SMS-om i automatski na njih odgovara tvojom pozicijom. Treba samo mobilni signal.\n\nObje aplikacije mogu poslati SMS zahtjev za lokaciju. Odgovoriti može samo FlySafe SMS. iPhone ne može odgovarati na zahtjeve jer iOS ne dopušta aplikacijama čitanje SMS poruka. Piloti koji žele da ih se može pronaći putem SMS-a trebaju FlySafe SMS na Android telefonu.</string>
+    <string name="help_access_title">2. Tko može zatražiti moju lokaciju?</string>
+    <string name="help_access_body">Nitko, dok mu to ne dopustiš. Postoje dva načina:\n\nFlySafe prijatelji\n1. Dodirni Dodaj prijatelja i potraži osobu po imenu. Treba imati FlySafe ili FlySafe SMS račun. Pretraga prikazuje FlySafe korisnike, a ne kontakte s tvog telefona.\n2. Uključi prekidač pokraj njegova imena. To je ista postavka kao „Dijeli moju lokaciju“ u aplikaciji FlySafe.\n3. Dijeljenje radi u jednom smjeru. Da bi zatražio njegovu lokaciju, on mora na svom telefonu uključiti dijeljenje za tebe.\n\nPrivatni kod\nIzradi kod i pošalji redak zahtjeva nekome kome vjeruješ. Može koristiti bilo koji telefon i ne treba aplikaciju. Svatko tko ima taj redak može ponovno i ponovno zatražiti tvoju lokaciju, s bilo kojeg broja. Opozovi kod kako bi zaustavio sve kopije.\n\nUklanjanje prijatelja, isključivanje njegova prekidača ili isključivanje automatskih odgovora zaustavlja njegove zahtjeve.</string>
+    <string name="help_request_title">3. Kako zatražiti lokaciju?</string>
+    <string name="help_request_body">Iz FlySafe SMS: dodirni prijatelja na popisu „Dijele lokaciju sa mnom“ i odaberi vrstu zahtjeva.\nIz aplikacije FlySafe: otvori prijatelja i dodirni „Pošalji SMS zahtjev za lokaciju“.\nS privatnim kodom: pošalji točan redak #FlySafeSMS na pilotov broj.\n\nOtvorit će se aplikacija za SMS s kodiranom porukom. Pošalji je nepromijenjenu kao običan SMS, a ne kao RCS, chat ili WhatsApp. Odgovor stiže u tvoje uobičajene SMS poruke.</string>
+    <string name="help_location_types_title">4. Nova GPS ili zadnja poznata lokacija?</string>
+    <string name="help_location_types_body">Zahtjev za novu GPS lokaciju: pilotov telefon uključi GPS i do 2 minute pokušava dobiti novu poziciju, a zatim odgovori. Ako je ne uspije dobiti, šalje zadnju poznatu lokaciju. Ovo koristi u hitnom slučaju.\n\nZahtjev za zadnju poznatu lokaciju: telefon odmah odgovori najnovijom pozicijom koju Android pamti. Brzo je, ali pozicija može biti stara minutama, satima ili čak danima, na primjer ako je telefon bio u džepu bez GPS-a.\n\nU odgovoru uvijek provjeri TIME da vidiš kad je pozicija zabilježena. Privatni kodovi uvijek traže novu GPS lokaciju.</string>
+    <string name="help_permissions_title">5. Što mora biti postavljeno na pilotovom telefonu?</string>
+    <string name="help_permissions_body">Glavni zaslon provjerava sve ovo i prikazuje žuto upozorenje ako nešto nije u redu:\n• FlySafe SMS je instaliran na Android telefonu sa SIM karticom\n• Automatski odgovori su uključeni\n• Dopuštenje za SMS je odobreno\n• Dopuštenje za lokaciju postavljeno je na „Dopusti cijelo vrijeme“, a ne samo tijekom korištenja aplikacije\n• Precizna lokacija je uključena\n• Lokacija je uključena u Androidu\n• Optimizacija baterije je isključena za FlySafe SMS (preporučeno)\n• Telefon ima mobilni signal i dovoljno kredita za SMS\n• U inozemstvu su dopušteni odgovori u roamingu\n\nBez „Dopusti cijelo vrijeme“ telefon ne odgovara dok je aplikacija zatvorena ili je zaslon zaključan.</string>
+    <string name="help_reply_title">6. Kako izgleda odgovor?</string>
+    <string name="help_reply_body" formatted="false">Odgovor je običan SMS, na primjer:\nhttp://maps.google.com/maps?q=46.0512%2C14.5061 ALT: 1250m SPD: 32 km/h BRG: NE ACC: 8m TIME: 2026-07-14 15:42:10\n\nDodirni poveznicu za otvaranje pozicije na karti. ALT je nadmorska visina, SPD brzina, BRG smjer kretanja, ACC točnost u metrima, a TIME vrijeme kad je telefon zabilježio poziciju, prema vremenu na pilotovom telefonu.\n\nAko telefon nema nikakvu poziciju, ne odgovara.</string>
+    <string name="help_phone_title">7. Brojevi telefona</string>
+    <string name="help_phone_body">Zahtjevi FlySafe prijateljima šalju se na broj telefona u njihovom FlySafe profilu. Drži svoj broj ispravnim kako bi te prijatelji mogli dobiti. Promijeni ga u izborniku pod Moj broj telefona.\n\nOdgovori se uvijek šalju na broj s kojeg je stigao zahtjev.</string>
+    <string name="help_test_title">8. Testiraj prije leta</string>
+    <string name="help_test_body">Zamoli prijatelja da zatraži tvoju lokaciju dok je FlySafe SMS zatvoren i zaslon zaključan. Ako odgovor ne stigne u nekoliko minuta, otvori FlySafe SMS i riješi upozorenja na vrhu zaslona.</string>
+</resources>
