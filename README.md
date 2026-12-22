@@ -54,7 +54,7 @@ Logcat tag is `FlySafeSMS`. The app logs rejected requests, missing location fix
 Open in Android Studio and run `assembleDebug` or `assembleRelease`.
 
 ## Automatic Releases (GitHub)
-Publish a GitHub release from the versioned commit to attach the signed APK and upload the AAB to Google Play as an internal draft. Production promotion is separate. A push to master alone does not publish. A manual Play workflow run builds and saves the signed bundle without submitting it to Play.
+Publish a GitHub release from the versioned commit to attach the signed APK and release the AAB to Google Play production, where it goes through Google review. If Play refuses the production release, the workflow releases the same bundle to internal testing instead, ready to promote in Play Console. Bump `versionCode` and `versionName` together (1.3.0 is 10300). A push to master alone does not publish. A manual Play workflow run builds and saves the signed bundle without submitting it to Play.
 
 The APK workflow:
 - Runs on `release.published`

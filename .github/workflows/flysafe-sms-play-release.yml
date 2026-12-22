@@ -49,12 +49,36 @@ jobs:
           name: flysafe-sms-release
           path: app/build/outputs/bundle/release/*.aab
 
-      - name: Upload to Google Play Internal (Draft)
+      # A published GitHub release goes straight to production (submitted for Google review).
+      # If Play refuses that, e.g. the service account lacks production release rights,
+      # the same bundle is released to the internal track so it can be promoted manually.
+      - name: Release to Google Play production
+        id: production
         if: github.event_name == 'release'
+        continue-on-error: true
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.FLYSAFE_SMS_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: pro.flysafe.sms
+          releaseFiles: app/build/outputs/bundle/release/*.aab
+          tracks: production
+          status: completed
+
+      - name: Fall back to Google Play internal testing
+        if: github.event_name == 'release' && steps.production.outcome == 'failure'
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.FLYSAFE_SMS_PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: pro.flysafe.sms
           releaseFiles: app/build/outputs/bundle/release/*.aab
           tracks: internal
-          status: draft
+          status: completed
+
+      - name: Report Play track
+        if: github.event_name == 'release'
+        run: |
+          if [ "${{ steps.production.outcome }}" = "success" ]; then
+            echo "::notice::Released to production. Google review must finish before users get it."
+          else
+            echo "::warning::Production release was refused. Released to internal testing instead; promote it to production in Play Console."
+          fi
