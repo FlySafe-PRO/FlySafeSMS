@@ -11,4 +11,14 @@
     <color name="sms_status_both">#22C55E</color>
     <color name="sms_status_neutral">#6B7280</color>
     <color name="sms_delete_bg">#B91C1C</color>
+    <color name="sms_warning_bg">#3B2A05</color>
+    <color name="sms_warning_border">#F59E0B</color>
+    <color name="sms_warning_text">#FDE68A</color>
+    <color name="sms_ok_bg">#0F2E1A</color>
+    <color name="sms_ok_border">#22C55E</color>
+    <color name="sms_ok_text">#BBF7D0</color>
+    <color name="sms_info_bg">#132042</color>
+    <color name="sms_info_border">#3B5BA8</color>
+    <color name="sms_info_text">#C7D7FE</color>
+    <color name="sms_text_secondary">#9CA3AF</color>
 </resources>

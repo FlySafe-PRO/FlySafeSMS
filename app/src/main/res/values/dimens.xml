@@ -1,0 +1,3 @@
+<resources>
+    <dimen name="issue_blocker_stroke">3dp</dimen>
+</resources>

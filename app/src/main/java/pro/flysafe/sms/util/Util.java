@@ -44,6 +44,23 @@ public class Util {
         }
     }
 
+    public static void save(Context c, String key, int val) {
+        try {
+            PreferenceManager.getDefaultSharedPreferences(c).edit().putInt(key, val).apply();
+        } catch (Exception e) {
+            log(e);
+        }
+    }
+
+    public static int getInt(Context c, String key, int val) {
+        try {
+            return PreferenceManager.getDefaultSharedPreferences(c).getInt(key, val);
+        } catch (Exception e) {
+            log(e);
+        }
+        return val;
+    }
+
     public static boolean getBoolean(Context c, String key, boolean val) {
         try {
             SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(c);

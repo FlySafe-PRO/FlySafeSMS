@@ -9,15 +9,15 @@
     <string name="signin_with_google">Sign in with Google</string>
 
     <string name="friends_title">Friends</string>
-    <string name="sms_settings_title">Reply with my location</string>
-    <string name="sms_settings_desc">Your phone can reply automatically, even when locked. Choose who can ask below. SMS charges may apply.</string>
-    <string name="sms_roaming_title">Also reply while roaming</string>
+    <string name="sms_settings_title">Reply automatically with my location</string>
+    <string name="sms_settings_desc">When someone you allowed sends you a location request by SMS, your phone answers by SMS on its own, even when the app is closed and the screen is locked. No mobile data is needed, only mobile signal. SMS charges may apply.</string>
+    <string name="sms_roaming_title">Also reply while roaming abroad</string>
 
     <string name="error_generic">Something went wrong. Please try again.</string>
     <string name="error_login">Invalid login. Please check your email and password.</string>
 
-    <string name="sms_request_gps">Send SMS location request (GPS)</string>
-    <string name="sms_request_lkl">Send SMS location request (Last known)</string>
+    <string name="sms_request_gps">Request fresh GPS location</string>
+    <string name="sms_request_lkl">Request last known location</string>
     <string name="sms_no_phone_set">Add your phone number in your FlySafe profile to send SMS requests.</string>
     <string name="sms_no_friend_phone">This friend does not have a phone number linked for SMS requests.</string>
     <string name="sms_friend_data_missing">Friend data is incomplete. Refresh your friends list and try again.</string>
@@ -36,16 +36,6 @@
     <string name="help_how_to">Help</string>
     <string name="my_phone_number">My phone number</string>
     <string name="help_title">Help</string>
-    <string name="help_intro_title">1. Who needs the app?</string>
-    <string name="help_intro_body">The person sharing their location needs FlySafe SMS, SMS permissions and location access. Turn on automatic replies and test before flying.\n\nWith FlySafe friends, both people install the app and sign in. Add the requester by name and enable sharing. They tap your name to generate a coded GPS or last known request and send it as a carrier SMS.\n\nFor anyone else, generate a private code and share the request. They send just the #FlySafeSMS line to your number by SMS, not RCS or chat. Any number with the code can request your location repeatedly until you revoke it or log out.</string>
-    <string name="help_location_types_title">2. Last known vs fresh GPS</string>
-    <string name="help_location_types_body">Last known can be old if Android has no newer fix. A GPS request tries for a fresh fix for up to two minutes and may fall back to the last known location. Check the time in the reply to see when the phone recorded that location.</string>
-    <string name="help_permissions_title">3. Required phone settings</string>
-    <string name="help_permissions_body">To reply when app is in background:\n• Location permission: Allow all the time\n• Battery optimization: set FlySafeSMS to Don\'t optimize\n\nOn many phones, battery optimization blocks background GPS/SMS behavior even if permissions are granted.</string>
-    <string name="help_phone_title">4. Phone numbers and profile</string>
-    <string name="help_phone_body">When sending requests, recipient phone comes from friend profile data.\n\nYour own number should be set correctly in your profile so others can reach you. If your number changes, update it from this app menu (My phone number) and it will be saved to server profile.</string>
-    <string name="help_legacy_title">5. Legacy message detail</string>
-    <string name="help_legacy_body">Older FlySafe flow embedded a reply phone in SMS body due to Android SmsRetriever limitations. Current Flow uses sender phone directly for replies; embedded phone is kept only for backward compatibility.</string>
     <string name="help_open_battery_settings">Open battery optimization settings</string>
     <string name="help_open_location_settings">Open app permissions</string>
     <string name="privacy_policy">Privacy policy</string>
@@ -59,7 +49,7 @@
     <string name="permission_not_now">Not now</string>
     <string name="enable_background_location">Background location for emergency replies</string>
     <string name="background_location_option">Allow all the time</string>
-    <string name="enable_background_location_desc">FlySafe SMS needs background location to reply to approved friends and people with your private code when the app is closed. Select “%1$s” in Android’s location settings.</string>
+    <string name="enable_background_location_desc">Without background location, your phone will not reply while FlySafe SMS is closed or the screen is locked. On the next screen, select “%1$s”.</string>
     <string name="update_available_title">Update available</string>
     <string name="update_available_message">A newer FlySafeSMS version (%1$s) is available. You are on %2$s.</string>
     <string name="update_now">Download update</string>
@@ -67,17 +57,17 @@
     <string name="update_download_started">Downloading update APK…</string>
     <string name="update_download_failed">Could not start APK download.</string>
 
-    <string name="friends_section_sharing_my_location">Sharing my location</string>
-    <string name="friends_section_shared_with_me">Shared their location with me</string>
-    <string name="friends_section_no_sharing">Friends (no sharing yet)</string>
+    <string name="friends_section_sharing_my_location">Can request my location</string>
+    <string name="friends_section_shared_with_me">Shared their location with me (tap to request)</string>
+    <string name="friends_section_no_sharing">Friends without sharing</string>
 
-    <string name="friends_status_both">You share locations with each other</string>
-    <string name="friends_status_sharing_my_location">You share your location with this friend</string>
-    <string name="friends_status_shared_with_me">This person shares their location with you</string>
-    <string name="friends_status_no_sharing">No location sharing set up</string>
+    <string name="friends_status_both">Can request your location · You can request theirs</string>
+    <string name="friends_status_sharing_my_location">Can request your location</string>
+    <string name="friends_status_shared_with_me">Tap to request their location · Cannot request yours</string>
+    <string name="friends_status_no_sharing">No sharing · Turn on the switch to let them request your location</string>
     <string name="access_title">Who can request my location?</string>
-    <string name="code_title">Anyone with a private code</string>
-    <string name="code_body">Only you need FlySafe SMS. Share a request with someone you trust. They text the exact line back to your number by SMS, from any phone.</string>
+    <string name="code_title">Private code (anyone, any phone)</string>
+    <string name="code_body">Only you need FlySafe SMS. Share the request line with someone you trust. They send exactly that line to your number as a normal SMS, from any phone.</string>
     <string name="code_warning">Anyone with a copy can get your location repeatedly. Keep it private. Revoking the code stops all copies.</string>
     <string name="code_create">Generate private code</string>
     <string name="code_local">One active code, stored only on this phone by FlySafe SMS.</string>
@@ -90,8 +80,82 @@
     <string name="code_error">Could not update the private code. Check your storage and try again.</string>
     <string name="code_no_app">No compatible messaging app is available.</string>
     <string name="code_paused">Replies are off. Your code will work again when you turn them on.</string>
-    <string name="friends_guide">Both people need FlySafe SMS. Add a friend by name and turn on sharing. They tap your name to generate the special request and send it by SMS.</string>
-    <string name="directory_info">Search the FlySafe directory by name. Suggestions are registered users, not your phone contacts.</string>
+    <string name="friends_guide">1. Tap Add friend and search for the person by name. They need a FlySafe or FlySafe SMS account.\n2. Turn on the switch next to their name. Now they can request your location.\n3. To request their location, they must also turn on sharing for you on their phone. Then tap their name below.</string>
+    <string name="directory_info">Search the FlySafe directory by name. Results are registered FlySafe users, not your phone contacts. Someone without a FlySafe account can use a private code instead.</string>
     <string name="directory_code">Use a phone number</string>
     <string name="friends_app">FlySafe friends</string>
+
+    <string name="friend_default_name">Friend</string>
+    <string name="friend_switch_desc">Let %1$s request my location</string>
+    <string name="friend_share_both">%1$s can request your location, and you can request theirs.</string>
+    <string name="friend_share_incoming">You can request the location of %1$s. They cannot request yours. To allow it, turn on the switch next to their name.</string>
+    <string name="friend_share_outgoing">%1$s can request your location. You cannot request theirs until they turn on sharing for you on their phone.</string>
+    <string name="friend_share_none">No sharing yet. Turn on the switch next to %1$s to let them request your location. To request theirs, they must turn on sharing for you on their phone.</string>
+    <string name="sms_request_gps_desc">Their phone switches on GPS and tries for up to 2 minutes to get a new position, then replies. Use this when you need to know where they are now. If no new position is found, it sends the last known one.</string>
+    <string name="sms_request_lkl_desc">Their phone replies at once with the last position it remembers. Faster, but it can be minutes or hours old. Always check TIME in the reply.</string>
+    <string name="sms_request_note">Your SMS app opens with a coded message. Send it unchanged as a normal SMS, not RCS, chat or WhatsApp. Their phone replies only if it is an Android phone with FlySafe SMS, replies on, location set to “Allow all the time” and mobile signal. iPhones cannot reply. SMS charges may apply.</string>
+
+    <string name="access_body">Nobody can request your location until you allow them. There are two ways, and you can use both:\n• FlySafe friends: for people with a FlySafe account. You can also request their location.\n• Private code: for anyone with any phone. Only you need this app.</string>
+    <string name="friends_same_as_flysafe">The switch is the same setting as “Share my location” in the FlySafe app, so it also lets them see your live location there whenever you share it in FlySafe.</string>
+    <string name="friends_empty">You have no FlySafe friends yet. Tap Add friend to start.</string>
+    <string name="code_active_label">Your request line. The other person sends exactly this text to your number by SMS:</string>
+
+    <string name="how_title">How FlySafe SMS works</string>
+    <string name="how_steps">1. Someone you allowed sends your phone a special location request by SMS.\n2. FlySafe SMS checks it: it must come from a FlySafe friend you share with, or contain your private code.\n3. Your phone replies automatically by SMS with a map link to your position and the time it was recorded.\n\nNo internet is needed, only mobile signal. All checks at the top of this screen must be OK.</string>
+    <string name="how_apps_title">FlySafe app or FlySafe SMS?</string>
+    <string name="how_apps_body">The FlySafe app (Android and iPhone) shows friends\' live location on a map over the internet, while they share it in FlySafe.\nFlySafe SMS is the backup without internet. It answers SMS requests on this phone. The FlySafe app can send SMS requests, but only FlySafe SMS on Android can reply to them.</string>
+    <string name="how_types_title">Fresh GPS or last known location?</string>
+    <string name="how_types_body">Fresh GPS: the phone looks for a new position, which takes up to 2 minutes.\nLast known: an instant reply with the last position the phone remembers, which can be old.\nEvery reply includes the time the position was recorded.</string>
+    <string name="how_more">Read the full guide</string>
+
+    <string name="status_ready">Your phone is ready to reply</string>
+    <string name="status_not_ready">Your phone will NOT reply right now</string>
+    <string name="status_fix_below">Fix the problems below, then test with a friend before you fly.</string>
+    <string name="check_ok_title">Ready to reply</string>
+    <string name="check_ok_body">All required settings are OK. Replies work even when the app is closed and the screen is locked. Test it with a friend before you fly.</string>
+    <string name="check_no_sms_title">This device cannot receive SMS</string>
+    <string name="check_no_sms_body">FlySafe SMS needs a phone with a SIM card. Install it on the phone you carry when flying.</string>
+    <string name="check_replies_off_title">Automatic replies are off</string>
+    <string name="check_replies_off_body">Your phone ignores all location requests, from friends and from private codes.</string>
+    <string name="check_replies_off_action">Turn on replies</string>
+    <string name="check_sms_permission_title">SMS permission is missing</string>
+    <string name="check_sms_permission_body">Without it, FlySafe SMS cannot see incoming requests or send your location back.</string>
+    <string name="check_permission_action">Allow permissions</string>
+    <string name="check_location_permission_title">Location permission is missing</string>
+    <string name="check_location_permission_body">Without it, your phone cannot reply with your location. Allow location, then choose “%1$s”.</string>
+    <string name="check_background_title">Location is not set to “%1$s”</string>
+    <string name="check_background_body">Your phone will NOT reply with your location while FlySafe SMS is closed or the screen is locked, which is exactly when you need it. Open the location permission and choose “%1$s”.</string>
+    <string name="check_background_action">Fix location permission</string>
+    <string name="check_background_settings_hint">Tap Permissions, then Location, and choose “%1$s”.</string>
+    <string name="check_location_off_title">Location is turned off on this phone</string>
+    <string name="check_location_off_body">Your phone cannot find its position, so it will not reply. Turn on Location in Android settings.</string>
+    <string name="check_location_off_action">Turn on location</string>
+    <string name="check_roaming_title">You are roaming and roaming replies are off</string>
+    <string name="check_roaming_body">Your phone ignores location requests while abroad.</string>
+    <string name="check_roaming_action">Allow replies while roaming</string>
+    <string name="check_precise_title">Precise location is off</string>
+    <string name="check_precise_body">Replies will only contain an approximate position that can be several kilometres off. Turn on “Use precise location” in the location permission.</string>
+    <string name="check_open_settings_action">Open app settings</string>
+    <string name="check_battery_title">Battery saving may block replies</string>
+    <string name="check_battery_body">Many phones stop background apps to save battery. Set FlySafe SMS to “Unrestricted” or “Don\'t optimize” so it can always reply.</string>
+    <string name="check_battery_action">Open battery settings</string>
+    <string name="check_nobody_title">Nobody can request your location yet</string>
+    <string name="check_nobody_body">Add a FlySafe friend and turn on sharing for them, or create a private code below.</string>
+
+    <string name="help_apps_title">1. FlySafe app or FlySafe SMS?</string>
+    <string name="help_apps_body">FlySafe (Android and iPhone) is the main app. When a friend shares their location with you, you see it live on the FlySafe map. This needs mobile data on both phones.\n\nFlySafe SMS (Android only) is the emergency backup for places without mobile data. It waits for location requests that arrive by SMS and answers them automatically with your position. It needs only mobile signal.\n\nBoth apps can send an SMS location request. Only FlySafe SMS can reply. iPhones cannot reply to requests, because iOS does not let apps read SMS. Pilots who want to be found by SMS need FlySafe SMS on an Android phone.</string>
+    <string name="help_access_title">2. Who can request my location?</string>
+    <string name="help_access_body">Nobody, until you allow them. There are two ways:\n\nFlySafe friends\n1. Tap Add friend and search for the person by name. They need a FlySafe or FlySafe SMS account. The search shows FlySafe users, not your phone contacts.\n2. Turn on the switch next to their name. This is the same setting as “Share my location” in the FlySafe app.\n3. Sharing works one way. To request their location, they must turn on sharing for you on their phone.\n\nPrivate code\nGenerate a code and send the request line to someone you trust. They can use any phone and do not need an app. Anyone who has the line can request your location again and again, from any number. Revoke the code to stop all copies.\n\nRemoving a friend, turning off their switch or turning off automatic replies stops their requests.</string>
+    <string name="help_request_title">3. How do I request a location?</string>
+    <string name="help_request_body">From FlySafe SMS: tap a friend in the “Shared their location with me” list and choose a request type.\nFrom the FlySafe app: open the friend and tap “Send SMS location request”.\nWith a private code: send the exact #FlySafeSMS line to the pilot\'s number.\n\nYour SMS app opens with the coded message. Send it unchanged as a normal SMS, not RCS, chat or WhatsApp. The reply arrives in your normal SMS inbox.</string>
+    <string name="help_location_types_title">4. Fresh GPS or last known location?</string>
+    <string name="help_location_types_body">Fresh GPS request: the pilot\'s phone switches on GPS and tries for up to 2 minutes to get a new position, then replies. If it cannot get one, it sends the last known location. Use this in an emergency.\n\nLast known location request: the phone replies at once with the most recent position Android remembers. It is fast, but it can be minutes, hours or even days old, for example if the phone was in a pocket with no GPS.\n\nAlways check TIME in the reply to see when the position was recorded. Private codes always request a fresh GPS location.</string>
+    <string name="help_permissions_title">5. What must be set on the pilot\'s phone?</string>
+    <string name="help_permissions_body">The main screen checks all of these and shows a yellow warning if something is wrong:\n• FlySafe SMS is installed on an Android phone with a SIM card\n• Automatic replies are turned on\n• SMS permission is allowed\n• Location permission is set to “Allow all the time”, not only while using the app\n• Precise location is on\n• Location is turned on in Android\n• Battery optimization is off for FlySafe SMS (recommended)\n• The phone has mobile signal and enough SMS credit\n• When abroad, replies while roaming are allowed\n\nWithout “Allow all the time”, the phone does not reply while the app is closed or the screen is locked.</string>
+    <string name="help_reply_title">6. What does the reply look like?</string>
+    <string name="help_reply_body" formatted="false">The reply is a normal SMS, for example:\nhttp://maps.google.com/maps?q=46.0512%2C14.5061 ALT: 1250m SPD: 32 km/h BRG: NE ACC: 8m TIME: 2026-07-14 15:42:10\n\nTap the link to open the position on a map. ALT is altitude, SPD is speed, BRG is direction of travel, ACC is accuracy in metres and TIME is when the phone recorded the position, in the pilot\'s phone time.\n\nIf the phone has no position at all, it does not reply.</string>
+    <string name="help_phone_title">7. Phone numbers</string>
+    <string name="help_phone_body">Requests to FlySafe friends are sent to the phone number in their FlySafe profile. Keep your own number correct so friends can reach you. Change it from the menu with My phone number.\n\nReplies always go back to the number that sent the request.</string>
+    <string name="help_test_title">8. Test before you fly</string>
+    <string name="help_test_body">Ask a friend to request your location while FlySafe SMS is closed and your screen is locked. If no reply arrives within a few minutes, open FlySafe SMS and fix the warnings at the top of the screen.</string>
 </resources>

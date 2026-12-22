@@ -244,8 +244,9 @@ public class FriendAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
         }
 
         void bind(Friend friend) {
-            String label = Util.isEmpty(friend.name) ? "Friend" : friend.name;
+            String label = Util.isEmpty(friend.name) ? ctx.getString(R.string.friend_default_name) : friend.name;
             name.setText(label);
+            locSwitch.setContentDescription(ctx.getString(R.string.friend_switch_desc, label));
             loadAvatar(avatar, friend);
 
             if (friend.isFriend) {

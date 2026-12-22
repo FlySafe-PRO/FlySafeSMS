@@ -15,6 +15,8 @@ FlySafeSMS lets trusted contacts request a paragliding pilot’s location by SMS
 - **Private code** — only the person sharing their location needs the app. Generate a code and share the exact request line or invite a number through your SMS app. The recipient sends just `#FlySafeSMS <code> GPS` back by carrier SMS. Anyone with a copy can request repeated replies from any number. Revoke the code or log out to invalidate all copies. Disabling automatic replies pauses both methods.
 
 ## Features
+- Readiness check on the main screen: a large yellow warning for any condition that stops replies (replies off, missing SMS or location permission, location not set to “Allow all the time”, location turned off, roaming replies off), with a button that opens the right setting
+- In-app explanations of FlySafe vs FlySafe SMS, how to add friends, and fresh GPS vs last known requests
 - Add/remove friends and manage per-friend location sharing
 - Auto-reply to verified SMS requests (GPS or last-known)
 - Emergency SMS request shortcuts

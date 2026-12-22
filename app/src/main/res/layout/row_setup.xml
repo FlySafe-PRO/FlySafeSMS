@@ -4,24 +4,62 @@
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
+    <!-- Readiness: can this phone answer a location request right now? -->
+    <TextView android:id="@+id/statusHeadline" style="@style/SetupText.Title"
+        android:textSize="21sp" />
+    <LinearLayout android:id="@+id/issues" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical" />
+
+    <!-- How it works -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" app:cardElevation="0dp" app:cardCornerRadius="16dp"
+        app:cardBackgroundColor="@color/sms_info_bg" app:strokeColor="@color/sms_info_border"
+        app:strokeWidth="1dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+            <TextView style="@style/SetupText.Title" android:layout_marginTop="0dp"
+                android:textColor="@color/sms_info_text" android:text="@string/how_title" />
+            <TextView style="@style/SetupText" android:textColor="@color/sms_info_text"
+                android:text="@string/how_steps" />
+            <TextView style="@style/SetupText" android:layout_marginTop="12dp" android:textStyle="bold"
+                android:textColor="@color/sms_info_text" android:text="@string/how_apps_title" />
+            <TextView style="@style/SetupText" android:textColor="@color/sms_info_text"
+                android:text="@string/how_apps_body" />
+            <TextView style="@style/SetupText" android:layout_marginTop="12dp" android:textStyle="bold"
+                android:textColor="@color/sms_info_text" android:text="@string/how_types_title" />
+            <TextView style="@style/SetupText" android:textColor="@color/sms_info_text"
+                android:text="@string/how_types_body" />
+            <Button android:id="@+id/openHelp" style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:textAllCaps="false"
+                android:text="@string/how_more" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Reply settings -->
     <com.google.android.material.switchmaterial.SwitchMaterial
         android:id="@+id/smsEnabledSwitch" style="@style/SetupText.Title"
-        android:minHeight="48dp" android:text="@string/sms_settings_title" />
+        android:layout_marginTop="20dp" android:minHeight="48dp" android:text="@string/sms_settings_title" />
     <TextView style="@style/SetupText" android:text="@string/sms_settings_desc" />
     <com.google.android.material.switchmaterial.SwitchMaterial
         android:id="@+id/smsRoamingSwitch" style="@style/SetupText"
         android:minHeight="48dp" android:text="@string/sms_roaming_title" />
 
-    <TextView style="@style/SetupText.Title" android:text="@string/access_title" />
+    <!-- Who can ask -->
+    <TextView style="@style/SetupText.Title" android:layout_marginTop="20dp" android:text="@string/access_title" />
+    <TextView style="@style/SetupText" android:text="@string/access_body" />
+
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="12dp" app:cardElevation="0dp"
+        android:layout_marginTop="16dp" app:cardElevation="0dp"
         app:cardCornerRadius="18dp" app:cardBackgroundColor="@color/sms_share_subtle">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" android:padding="16dp">
-            <TextView style="@style/SetupText.Title" android:text="@string/code_title" />
+            <TextView style="@style/SetupText.Title" android:layout_marginTop="0dp" android:text="@string/code_title" />
             <TextView style="@style/SetupText" android:text="@string/code_body" />
-            <TextView style="@style/SetupText" android:text="@string/code_local" android:textSize="13sp" />
+            <TextView style="@style/SetupText" android:text="@string/code_local" android:textSize="13sp"
+                android:textColor="@color/sms_text_secondary" />
             <TextView style="@style/SetupText" android:text="@string/code_warning"
                 android:padding="12dp" android:background="@color/sms_share_highlight" />
             <TextView android:id="@+id/paused" style="@style/SetupText" android:text="@string/code_paused"
@@ -29,6 +67,8 @@
             <Button android:id="@+id/generate" style="@style/SetupAction" android:text="@string/code_create" />
             <LinearLayout android:id="@+id/activeCode" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView style="@style/SetupText" android:textSize="13sp" android:textColor="@color/sms_text_secondary"
+                    android:text="@string/code_active_label" />
                 <TextView android:id="@+id/requestLine" style="@style/SetupText"
                     android:fontFamily="monospace" android:padding="12dp" android:background="@color/sms_bg"
                     android:saveEnabled="false" android:textIsSelectable="true" />
@@ -40,9 +80,14 @@
             </LinearLayout>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
-    <TextView style="@style/SetupText.Title" android:layout_marginTop="20dp" android:text="@string/friends_app" />
+
+    <TextView style="@style/SetupText.Title" android:layout_marginTop="24dp" android:text="@string/friends_app" />
     <TextView style="@style/SetupText" android:text="@string/friends_guide" />
-    <TextView style="@style/SetupText" android:text="@string/directory_info" android:paddingBottom="6dp" />
+    <TextView style="@style/SetupText" android:textSize="13sp" android:textColor="@color/sms_text_secondary"
+        android:text="@string/friends_same_as_flysafe" />
     <Button android:id="@+id/addFriend" style="@style/SetupAction" android:text="@string/add_friend"
         app:icon="@drawable/ic_person_add_24" app:iconGravity="textStart" />
+
+    <TextView android:id="@+id/noFriends" style="@style/SetupText" android:visibility="gone"
+        android:textColor="@color/sms_text_secondary" android:text="@string/friends_empty" />
 </LinearLayout>

@@ -35,7 +35,7 @@ import androidx.recyclerview.widget.ConcatAdapter;
 
 import org.json.JSONArray;
 
-import java.util.ArrayList;
+import java.util.List;
 
 import pro.flysafe.sms.adapter.FriendAdapter;
 import pro.flysafe.sms.adapter.PeopleAdapter;
@@ -76,7 +76,11 @@ public class FriendsFragment extends Fragment {
                 friend -> confirmRemoveFriend(ctx, friend),
                 friend -> showFriendDialog(ctx, friend)
         );
-        setup = new SetupAdapter(v -> openSearchDialog(ctx, root));
+        setup = new SetupAdapter(v -> openSearchDialog(ctx, root), action -> {
+            if (getActivity() instanceof ReadinessCheck.Fixer) {
+                ((ReadinessCheck.Fixer) getActivity()).fix(action);
+            }
+        });
         list.setAdapter(new ConcatAdapter(setup, adapter));
         attachSwipeToDelete(list);
 
@@ -92,24 +96,41 @@ public class FriendsFragment extends Fragment {
     }
 
     private void showFriendDialog(Context ctx, Friend friend) {
-        ArrayList<CharSequence> options = new ArrayList<>();
-        ArrayList<Runnable> actions = new ArrayList<>();
-
-        if (friend.sharedWithMe) {
-            options.add(ctx.getString(R.string.sms_request_gps));
-            actions.add(() -> SmsRequestHelper.sendRequest(ctx, friend, "GPS"));
-            options.add(ctx.getString(R.string.sms_request_lkl));
-            actions.add(() -> SmsRequestHelper.sendRequest(ctx, friend, "LastKnownLocation"));
+        String name = Util.isEmpty(friend.name) ? ctx.getString(R.string.friend_default_name) : friend.name;
+        boolean sharesFromMe = friend.isFriend && friend.loc;
+        int state;
+        if (sharesFromMe && friend.sharedWithMe) {
+            state = R.string.friend_share_both;
+        } else if (friend.sharedWithMe) {
+            state = R.string.friend_share_incoming;
+        } else if (sharesFromMe) {
+            state = R.string.friend_share_outgoing;
+        } else {
+            state = R.string.friend_share_none;
         }
 
-        options.add(ctx.getString(R.string.remove_friend));
-        actions.add(() -> confirmRemoveFriend(ctx, friend));
+        View layout = LayoutInflater.from(ctx).inflate(R.layout.dialog_friend_actions, null, false);
+        ((android.widget.TextView) layout.findViewById(R.id.friendShareState)).setText(ctx.getString(state, name));
+        layout.findViewById(R.id.requestOptions).setVisibility(friend.sharedWithMe ? View.VISIBLE : View.GONE);
 
-        String title = Util.isEmpty(friend.name) ? "Friend" : friend.name;
-        AlertDialog.Builder builder = new AlertDialog.Builder(ctx);
-        builder.setTitle(title);
-        builder.setItems(options.toArray(new CharSequence[0]), (dialog, which) -> actions.get(which).run());
-        builder.show();
+        AlertDialog dialog = new AlertDialog.Builder(ctx)
+                .setTitle(name)
+                .setView(layout)
+                .setNegativeButton(android.R.string.cancel, null)
+                .create();
+        layout.findViewById(R.id.requestGps).setOnClickListener(v -> {
+            dialog.dismiss();
+            SmsRequestHelper.sendRequest(ctx, friend, "GPS");
+        });
+        layout.findViewById(R.id.requestLastKnown).setOnClickListener(v -> {
+            dialog.dismiss();
+            SmsRequestHelper.sendRequest(ctx, friend, "LastKnownLocation");
+        });
+        layout.findViewById(R.id.removeFriend).setOnClickListener(v -> {
+            dialog.dismiss();
+            confirmRemoveFriend(ctx, friend);
+        });
+        dialog.show();
     }
 
     private void confirmRemoveFriend(Context ctx, Friend friend) {
@@ -133,10 +154,22 @@ public class FriendsFragment extends Fragment {
             // Cache is shared with the main app schema for compatibility.
             JSONArray cachedFriends = new JSONArray(PrivatePref.getString(ctx, CACHE_KEY, "[]"));
             JSONArray cachedLoc = new JSONArray(PrivatePref.getString(ctx, CACHE_KEY_LOC, "[]"));
-            adapter.setFriends(Friend.merge(cachedFriends, cachedLoc));
+            showFriends(Friend.merge(cachedFriends, cachedLoc));
         } catch (Exception e) {
             Util.log(e);
         }
+    }
+
+    private void showFriends(List<Friend> friends) {
+        adapter.setFriends(friends);
+        boolean friendCanRequest = false;
+        for (Friend friend : friends) {
+            if (friend.isFriend && friend.loc) {
+                friendCanRequest = true;
+                break;
+            }
+        }
+        setup.setFriendState(!friends.isEmpty(), friendCanRequest);
     }
 
     private void refreshFriends() {
@@ -150,7 +183,7 @@ public class FriendsFragment extends Fragment {
                 response -> {
                     JSONArray friendsJson = response.optJSONArray("friends");
                     JSONArray locJson = response.optJSONArray("loc");
-                    adapter.setFriends(Friend.merge(friendsJson, locJson));
+                    showFriends(Friend.merge(friendsJson, locJson));
 
                     if (friendsJson != null) {
                         PrivatePref.save(ctx, CACHE_KEY, friendsJson.toString());
