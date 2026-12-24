@@ -19,6 +19,7 @@ import org.json.JSONObject;
 
 import java.util.Locale;
 
+import pro.flysafe.sms.BuildConfig;
 import pro.flysafe.sms.R;
 
 public class UpdateChecker {
@@ -27,7 +28,7 @@ public class UpdateChecker {
     private static volatile boolean checkedThisRun = false;
 
     public static void checkForUpdateIfNeeded(Activity activity) {
-        if (activity == null || activity.isFinishing() || checkedThisRun) {
+        if (!BuildConfig.GITHUB_UPDATES || activity == null || activity.isFinishing() || checkedThisRun) {
             return;
         }
         checkedThisRun = true;

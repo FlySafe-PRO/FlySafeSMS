@@ -18,8 +18,10 @@ android {
         applicationId "pro.flysafe.sms"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 10300
-        versionName "1.3.0"
+        versionCode 10301
+        versionName "1.3.1"
+        // Only the APK published on GitHub updates itself. Play builds must leave updates to Google Play.
+        buildConfigField "boolean", "GITHUB_UPDATES", project.hasProperty("githubUpdates") ? "true" : "false"
     }
 
     buildTypes {
@@ -30,6 +32,10 @@ android {
         }
         debug {
         }
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     compileOptions {

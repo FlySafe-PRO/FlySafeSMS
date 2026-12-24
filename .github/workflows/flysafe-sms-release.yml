@@ -40,7 +40,7 @@ jobs:
           export FLYSAFE_SMS_KEY_PASSWORD="${{ secrets.FLYSAFE_SMS_KEY_PASSWORD }}"
           # Use Google's Maven Central mirror to avoid shared-runner rate limits.
           sed -i 's#mavenCentral()#maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }#g' build.gradle
-          ./gradlew :app:testDebugUnitTest :app:assembleRelease
+          ./gradlew :app:testDebugUnitTest :app:assembleRelease -PgithubUpdates
 
       - name: Upload APK to Release
         env:
