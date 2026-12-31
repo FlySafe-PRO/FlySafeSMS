@@ -176,7 +176,7 @@
     <string name="rule_action_battery">Añadir el nivel de batería a la respuesta</string>
     <string name="rule_action_siren">Hacer sonar una sirena fuerte durante 1 minuto</string>
     <string name="rule_action_light">Hacer parpadear la luz durante 1 minuto</string>
-    <string name="rule_alarm_note">La sirena y la luz ayudan a los rescatistas a encontrarte. Se detienen al desbloquear el teléfono. La sirena usa el volumen máximo de alarma y también puede activarse en vuelo.</string>
+    <string name="rule_alarm_note">La sirena y la luz ayudan a los rescatistas a encontrarte. Para detenerlas, desbloquea el teléfono o, si ya está desbloqueado, pulsa el botón de encendido. La sirena usa el volumen máximo de alarma y también puede activarse en vuelo.</string>
     <string name="alarm_in_progress">La sirena o la luz de rescate está activa</string>
     <string name="alarm_stop">Detener</string>
 </resources>

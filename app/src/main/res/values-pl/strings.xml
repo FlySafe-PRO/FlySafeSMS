@@ -176,7 +176,7 @@
     <string name="rule_action_battery">Dodaj poziom baterii do odpowiedzi</string>
     <string name="rule_action_siren">Włącz głośną syrenę na 1 minutę</string>
     <string name="rule_action_light">Migaj światłem przez 1 minutę</string>
-    <string name="rule_alarm_note">Syrena i światło pomagają ratownikom cię znaleźć. Wyłączają się po odblokowaniu telefonu. Syrena używa pełnej głośności alarmu i może włączyć się także w locie.</string>
+    <string name="rule_alarm_note">Syrena i światło pomagają ratownikom cię znaleźć. Aby je wyłączyć, odblokuj telefon lub, jeśli jest już odblokowany, naciśnij przycisk zasilania. Syrena używa pełnej głośności alarmu i może włączyć się także w locie.</string>
     <string name="alarm_in_progress">Syrena lub światło ratunkowe jest włączone</string>
     <string name="alarm_stop">Zatrzymaj</string>
 </resources>

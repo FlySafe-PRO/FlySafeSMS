@@ -176,7 +176,7 @@
     <string name="rule_action_battery">Odgovoru dodaj raven baterije</string>
     <string name="rule_action_siren">Za 1 minuto vklopi glasno sireno</string>
     <string name="rule_action_light">1 minuto utripaj z lučjo</string>
-    <string name="rule_alarm_note">Sirena in luč pomagata reševalcem, da te najdejo. Izklopita se, ko odkleneš telefon. Sirena uporablja polno glasnost alarma in se lahko sproži tudi med letom.</string>
+    <string name="rule_alarm_note">Sirena in luč pomagata reševalcem, da te najdejo. Ustaviš ju tako, da odkleneš telefon ali, če je že odklenjen, pritisneš gumb za vklop. Sirena uporablja polno glasnost alarma in se lahko sproži tudi med letom.</string>
     <string name="alarm_in_progress">Reševalna sirena ali luč je vklopljena</string>
     <string name="alarm_stop">Ustavi</string>
 </resources>

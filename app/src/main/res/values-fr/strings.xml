@@ -176,7 +176,7 @@
     <string name="rule_action_battery">Ajouter le niveau de batterie à la réponse</string>
     <string name="rule_action_siren">Déclencher une sirène forte pendant 1 minute</string>
     <string name="rule_action_light">Faire clignoter la lampe pendant 1 minute</string>
-    <string name="rule_alarm_note">La sirène et la lampe aident les secours à vous trouver. Elles s’arrêtent quand vous déverrouillez le téléphone. La sirène utilise le volume d’alarme maximal et peut aussi se déclencher en vol.</string>
+    <string name="rule_alarm_note">La sirène et la lampe aident les secours à vous trouver. Pour les arrêter, déverrouillez le téléphone ou, s’il est déjà déverrouillé, appuyez sur le bouton marche/arrêt. La sirène utilise le volume d’alarme maximal et peut aussi se déclencher en vol.</string>
     <string name="alarm_in_progress">La sirène ou la lampe de secours est active</string>
     <string name="alarm_stop">Arrêter</string>
 </resources>

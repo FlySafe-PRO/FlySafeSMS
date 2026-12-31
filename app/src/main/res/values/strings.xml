@@ -177,7 +177,7 @@
     <string name="rule_action_battery">Add battery level to the reply</string>
     <string name="rule_action_siren">Sound a loud siren for 1 minute</string>
     <string name="rule_action_light">Flash the light for 1 minute</string>
-    <string name="rule_alarm_note">The siren and light help rescuers find you. They stop when you unlock the phone. The siren uses full alarm volume and can also start in flight.</string>
+    <string name="rule_alarm_note">The siren and light help rescuers find you. To stop them, unlock the phone or, if it is already unlocked, press the power button. The siren uses full alarm volume and can also start in flight.</string>
     <string name="alarm_in_progress">Rescue siren or light is on</string>
     <string name="alarm_stop">Stop</string>
 </resources>

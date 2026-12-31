@@ -21,4 +21,5 @@
     <color name="sms_info_border">#93B4F5</color>
     <color name="sms_info_text">#1E3A8A</color>
     <color name="sms_text_secondary">#4B5563</color>
+    <color name="ic_launcher_background">#4F87DF</color>
 </resources>

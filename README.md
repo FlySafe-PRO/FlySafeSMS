@@ -19,11 +19,12 @@ FlySafeSMS lets trusted contacts request a paragliding pilot’s location by SMS
 - In-app explanations of FlySafe vs FlySafe SMS, how to add friends, and fresh GPS vs last known requests
 - Add/remove friends and manage per-friend location sharing
 - Auto-reply to verified SMS requests (GPS or last-known)
+- Automation rules: choose the SMS trigger (friends and private code, or an exact text from a chosen number), the conditions (minimum battery level, roaming) and the actions (GPS reply, battery level in the reply, siren, flashing light). The siren and light are off by default, last one minute and stop when the phone is unlocked
 - Emergency SMS request shortcuts
 - Edge-to-edge UI with dark mode support
 
 ## How It Works
-On a new sign-in, turn on automatic emergency SMS replies at the top of the main screen. Choose whether to allow replies while roaming. The app explains SMS, location and background location separately before each Android prompt. Declining a step pauses setup. Use the permission warning on the main screen to try again. Upgrades keep the existing signed-in pilot’s reply settings.
+On a new sign-in, turn on automatic emergency SMS replies at the top of the main screen. Tap a rule to set its conditions, including replies while roaming, and its actions. The app explains SMS, location and background location separately before each Android prompt. Declining a step pauses setup. Use the permission warning on the main screen to try again. Upgrades keep the existing signed-in pilot’s reply settings.
 
 Approve a friend or generate a private code above the friends list. Test the rule before flying. A request can still be sent through the regular SMS app when automatic replies are off.
 
@@ -34,7 +35,7 @@ FlySafeSMS verifies incoming friend requests against the cached list of contacts
 - **Types supported**: `GPS`, `LastKnownLocation`, `ALL`
 - **Verification**: friend requests are only honored if the sender’s UID + lockey match the cached friends list **and** location sharing for that friend is enabled.
 - **Caching dependency**: friend verification uses the locally cached friends list. Ensure you have refreshed friends after login.
-- **Roaming guard**: if “Allow SMS replies while roaming” is off, requests are ignored while roaming.
+- **Roaming guard**: if “Also reply while roaming abroad” is off in a rule, that rule ignores requests while roaming.
 - **GPS timeout**: GPS requests start a location foreground service for up to **2 minutes**. If a fresh fix is unavailable, the app attempts to use the last known location.
 - **LastKnownLocation**: Uses the most recent cached fix Android makes available from an enabled location provider.
 

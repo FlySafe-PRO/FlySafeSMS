@@ -176,7 +176,7 @@
     <string name="rule_action_battery">Aggiungi il livello di batteria alla risposta</string>
     <string name="rule_action_siren">Fai suonare una sirena forte per 1 minuto</string>
     <string name="rule_action_light">Fai lampeggiare la luce per 1 minuto</string>
-    <string name="rule_alarm_note">La sirena e la luce aiutano i soccorritori a trovarti. Si fermano quando sblocchi il telefono. La sirena usa il volume massimo della sveglia e può attivarsi anche in volo.</string>
+    <string name="rule_alarm_note">La sirena e la luce aiutano i soccorritori a trovarti. Per fermarle, sblocca il telefono o, se è già sbloccato, premi il tasto di accensione. La sirena usa il volume massimo della sveglia e può attivarsi anche in volo.</string>
     <string name="alarm_in_progress">La sirena o la luce di soccorso è attiva</string>
     <string name="alarm_stop">Ferma</string>
 </resources>

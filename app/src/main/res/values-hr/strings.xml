@@ -176,7 +176,7 @@
     <string name="rule_action_battery">Dodaj razinu baterije u odgovor</string>
     <string name="rule_action_siren">Uključi glasnu sirenu na 1 minutu</string>
     <string name="rule_action_light">Trepći svjetlom 1 minutu</string>
-    <string name="rule_alarm_note">Sirena i svjetlo pomažu spasiocima da te pronađu. Isključuju se kad otključaš telefon. Sirena koristi punu glasnoću alarma i može se uključiti i u letu.</string>
+    <string name="rule_alarm_note">Sirena i svjetlo pomažu spasiocima da te pronađu. Zaustavljaš ih otključavanjem telefona ili, ako je već otključan, pritiskom na tipku za uključivanje. Sirena koristi punu glasnoću alarma i može se uključiti i u letu.</string>
     <string name="alarm_in_progress">Sirena ili svjetlo za spašavanje je uključeno</string>
     <string name="alarm_stop">Zaustavi</string>
 </resources>

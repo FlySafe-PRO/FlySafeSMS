@@ -1,5 +1,6 @@
 package pro.flysafe.sms;
 
+import android.app.KeyguardManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -13,6 +14,7 @@ import android.media.AudioManager;
 import android.media.AudioTrack;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.PowerManager;
 
 import androidx.core.content.ContextCompat;
 
@@ -24,13 +26,16 @@ final class RescueAlarm {
     private static final int SAMPLE_RATE = 44_100;
     private static final long BLINK_MS = 400;
 
+    // Only used on the main thread, while the service is alive.
+    @android.annotation.SuppressLint("StaticFieldLeak")
+    private static RescueAlarm active;
     private final Context context;
     private final Runnable onStopped;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable timeout = this::stop;
     private final Runnable blink = this::blink;
-    // Whoever unlocks the phone has found it.
-    private final BroadcastReceiver unlock = new BroadcastReceiver() {
+    // Whoever unlocks the phone has found it. On a phone already in use, the power button stops the alarm.
+    private final BroadcastReceiver found = new BroadcastReceiver() {
         @Override
         public void onReceive(Context ctx, Intent intent) {
             stop();
@@ -47,6 +52,11 @@ final class RescueAlarm {
         this.onStopped = onStopped;
     }
 
+    /** Opening the app stops the alarm. */
+    static void stopActive() {
+        if (active != null) active.stop();
+    }
+
     boolean isRunning() {
         return running;
     }
@@ -54,7 +64,15 @@ final class RescueAlarm {
     void start(boolean siren, boolean light) {
         if (!running) {
             running = true;
-            ContextCompat.registerReceiver(context, unlock, new IntentFilter(Intent.ACTION_USER_PRESENT),
+            active = this;
+            IntentFilter filter = new IntentFilter(Intent.ACTION_USER_PRESENT);
+            KeyguardManager keyguard = context.getSystemService(KeyguardManager.class);
+            PowerManager power = context.getSystemService(PowerManager.class);
+            // A locked screen that lights up for the SMS and times out again must not stop the alarm.
+            if (keyguard != null && !keyguard.isKeyguardLocked() && power != null && power.isInteractive()) {
+                filter.addAction(Intent.ACTION_SCREEN_OFF);
+            }
+            ContextCompat.registerReceiver(context, found, filter,
                     ContextCompat.RECEIVER_NOT_EXPORTED);
         }
         handler.removeCallbacks(timeout);
@@ -66,9 +84,10 @@ final class RescueAlarm {
     void stop() {
         if (!running) return;
         running = false;
+        if (active == this) active = null;
         handler.removeCallbacks(timeout);
         handler.removeCallbacks(blink);
-        context.unregisterReceiver(unlock);
+        context.unregisterReceiver(found);
         if (track != null) {
             track.release();
             track = null;

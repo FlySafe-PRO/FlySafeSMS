@@ -61,6 +61,12 @@ public class MainActivity extends AppCompatActivity implements ReadinessCheck.Fi
     }
 
     @Override
+    protected void onStart() {
+        super.onStart();
+        RescueAlarm.stopActive();
+    }
+
+    @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         // Action bar menu with logout entry.
         getMenuInflater().inflate(R.menu.menu_main, menu);

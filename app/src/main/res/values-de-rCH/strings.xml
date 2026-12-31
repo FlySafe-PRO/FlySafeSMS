@@ -176,7 +176,7 @@
     <string name="rule_action_battery">Akkustand in der Antwort mitsenden</string>
     <string name="rule_action_siren">1 Minute lang laute Sirene</string>
     <string name="rule_action_light">1 Minute lang Blinklicht</string>
-    <string name="rule_alarm_note">Sirene und Licht helfen Rettern, dich zu finden. Sie stoppen, wenn du das Handy entsperrst. Die Sirene nutzt die volle Weckerlautstärke und kann auch im Flug starten.</string>
+    <string name="rule_alarm_note">Sirene und Licht helfen Rettern, dich zu finden. Zum Stoppen entsperre das Handy oder drücke die Ein-/Aus-Taste, wenn es schon entsperrt ist. Die Sirene nutzt die volle Weckerlautstärke und kann auch im Flug starten.</string>
     <string name="alarm_in_progress">Rettungssirene oder Licht ist an</string>
     <string name="alarm_stop">Stopp</string>
 </resources>

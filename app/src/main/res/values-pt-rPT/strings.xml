@@ -176,7 +176,7 @@
     <string name="rule_action_battery">Incluir o nível da bateria na resposta</string>
     <string name="rule_action_siren">Tocar uma sirene alta durante 1 minuto</string>
     <string name="rule_action_light">Piscar a luz durante 1 minuto</string>
-    <string name="rule_alarm_note">A sirene e a luz ajudam os socorristas a encontrá-lo. Param quando desbloqueia o telemóvel. A sirene usa o volume máximo do alarme e também pode disparar em voo.</string>
+    <string name="rule_alarm_note">A sirene e a luz ajudam os socorristas a encontrá-lo. Para as parar, desbloqueie o telemóvel ou, se já estiver desbloqueado, prima o botão de alimentação. A sirene usa o volume máximo do alarme e também pode disparar em voo.</string>
     <string name="alarm_in_progress">A sirene ou a luz de resgate está ligada</string>
     <string name="alarm_stop">Parar</string>
 </resources>

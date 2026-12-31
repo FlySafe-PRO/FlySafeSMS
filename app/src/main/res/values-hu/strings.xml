@@ -176,7 +176,7 @@
     <string name="rule_action_battery">Töltöttségi szint hozzáadása a válaszhoz</string>
     <string name="rule_action_siren">Hangos sziréna 1 percig</string>
     <string name="rule_action_light">Villogó fény 1 percig</string>
-    <string name="rule_alarm_note">A sziréna és a fény segít a mentőknek megtalálni téged. Leállnak, amikor feloldod a telefont. A sziréna teljes ébresztési hangerővel szól, és repülés közben is elindulhat.</string>
+    <string name="rule_alarm_note">A sziréna és a fény segít a mentőknek megtalálni téged. A leállításhoz oldd fel a telefont, vagy ha már fel van oldva, nyomd meg a bekapcsológombot. A sziréna teljes ébresztési hangerővel szól, és repülés közben is elindulhat.</string>
     <string name="alarm_in_progress">A mentősziréna vagy a fény be van kapcsolva</string>
     <string name="alarm_stop">Leállítás</string>
 </resources>

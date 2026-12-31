@@ -176,7 +176,7 @@
     <string name="rule_action_battery">Přidat do odpovědi stav baterie</string>
     <string name="rule_action_siren">Spustit na 1 minutu hlasitou sirénu</string>
     <string name="rule_action_light">Blikat 1 minutu světlem</string>
-    <string name="rule_alarm_note">Siréna a světlo pomáhají záchranářům tě najít. Vypnou se, když telefon odemkneš. Siréna hraje na plnou hlasitost budíku a může se spustit i za letu.</string>
+    <string name="rule_alarm_note">Siréna a světlo pomáhají záchranářům tě najít. Vypneš je odemknutím telefonu, nebo tlačítkem napájení, pokud už je odemčený. Siréna hraje na plnou hlasitost budíku a může se spustit i za letu.</string>
     <string name="alarm_in_progress">Záchranná siréna nebo světlo je zapnuté</string>
     <string name="alarm_stop">Zastavit</string>
 </resources>

@@ -176,7 +176,7 @@
     <string name="rule_action_battery">Incluir o nível da bateria na resposta</string>
     <string name="rule_action_siren">Tocar uma sirene alta por 1 minuto</string>
     <string name="rule_action_light">Piscar a luz por 1 minuto</string>
-    <string name="rule_alarm_note">A sirene e a luz ajudam os socorristas a encontrar você. Elas param quando você desbloqueia o celular. A sirene usa o volume máximo do alarme e também pode disparar durante o voo.</string>
+    <string name="rule_alarm_note">A sirene e a luz ajudam os socorristas a encontrar você. Para parar, desbloqueie o celular ou, se ele já estiver desbloqueado, aperte o botão liga/desliga. A sirene usa o volume máximo do alarme e também pode disparar durante o voo.</string>
     <string name="alarm_in_progress">A sirene ou a luz de resgate está ligada</string>
     <string name="alarm_stop">Parar</string>
 </resources>
