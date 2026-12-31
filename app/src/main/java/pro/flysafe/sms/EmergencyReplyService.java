@@ -58,20 +58,19 @@ public class EmergencyReplyService extends Service {
         String uid = intent.getStringExtra(UID);
         String code = intent.getStringExtra(CODE);
         int subscription = intent.getIntExtra(SUBSCRIPTION, SubscriptionManager.INVALID_SUBSCRIPTION_ID);
-        AutomationRule rule = AutomationRules.find(this,
-                SmsRequest.RULE.equals(uid) ? code : AutomationRule.DEFAULT_ID);
+        AutomationRule rule = AutomationRules.load(this);
         try {
             startForeground(NOTIFICATION_ID, notification());
         } catch (IllegalStateException | SecurityException e) {
             Util.log("Emergency location service could not start in the foreground");
-            if (rule != null && SmsReceiver.canReply(this) && SmsReceiver.isAuthorized(this, uid, code)) {
+            if (SmsReceiver.canReply(this) && SmsReceiver.isAuthorized(this, uid, code)) {
                 SmsReceiver.sendLocation(this, phone, subscription, LocationResponder.lastKnown(this), rule);
             }
             stopWhenIdle();
             return START_NOT_STICKY;
         }
 
-        if (rule == null || !SmsReceiver.canReply(this) || !SmsReceiver.isAuthorized(this, uid, code)) {
+        if (!SmsReceiver.canReply(this) || !SmsReceiver.isAuthorized(this, uid, code)) {
             stopWhenIdle();
             return START_NOT_STICKY;
         }

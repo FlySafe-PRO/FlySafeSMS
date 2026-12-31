@@ -6,21 +6,7 @@
         android:paddingEnd="24dp" android:paddingBottom="8dp">
 
         <TextView style="@style/RuleSection" android:layout_marginTop="0dp" android:text="@string/rule_when" />
-        <TextView android:id="@+id/defaultTrigger" style="@style/SetupText" android:text="@string/rule_when_default" />
-        <LinearLayout android:id="@+id/customTrigger" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:orientation="vertical">
-            <TextView style="@style/SetupText" android:labelFor="@+id/rulePhone" android:text="@string/rule_phone" />
-            <EditText android:id="@+id/rulePhone" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="phone"
-                android:hint="@string/sms_enter_phone_hint" android:importantForAutofill="no" />
-            <TextView style="@style/SetupText" android:text="@string/rule_phrase" />
-            <TextView android:id="@+id/rulePhrase" style="@style/SetupText"
-                android:minHeight="48dp" android:gravity="center_vertical"
-                android:textIsSelectable="true" android:textSize="18sp" android:textStyle="bold" />
-            <TextView style="@style/SetupText" android:textSize="13sp"
-                android:textColor="@color/sms_text_secondary" android:text="@string/rule_phrase_hint" />
-        </LinearLayout>
-
+        <TextView style="@style/SetupText" android:text="@string/rule_when_default" />
         <TextView style="@style/RuleSection" android:text="@string/rule_if" />
         <Spinner android:id="@+id/ruleBattery" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:minHeight="48dp"

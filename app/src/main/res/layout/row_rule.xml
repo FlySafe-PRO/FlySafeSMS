@@ -1,5 +1,6 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/openRule"
     android:layout_width="match_parent" android:layout_height="wrap_content"
     android:layout_marginTop="8dp" android:clickable="true" android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
@@ -8,15 +9,12 @@
         android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
             android:layout_weight="1" android:orientation="vertical">
-            <TextView android:id="@+id/ruleName" style="@style/SetupText"
-                android:layout_marginTop="0dp" android:textStyle="bold" />
+            <TextView style="@style/SetupText" android:layout_marginTop="0dp"
+                android:textStyle="bold" android:text="@string/rule_default_name" />
             <TextView android:id="@+id/ruleSummary" style="@style/SetupText" android:textSize="14sp"
                 android:textColor="@color/sms_text_secondary" />
         </LinearLayout>
-        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/ruleSwitch"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginStart="12dp" android:minHeight="48dp" android:saveEnabled="false" />
-        <ImageView android:id="@+id/ruleChevron" android:layout_width="24dp" android:layout_height="24dp"
+        <ImageView android:layout_width="24dp" android:layout_height="24dp"
             android:layout_marginStart="12dp" android:importantForAccessibility="no"
             android:src="@drawable/ic_chevron_right_24" />
     </LinearLayout>

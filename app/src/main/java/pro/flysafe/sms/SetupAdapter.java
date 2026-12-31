@@ -5,11 +5,9 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
@@ -66,41 +64,15 @@ final class SetupAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         root.findViewById(R.id.friendsHint).setVisibility(hasFriends ? View.VISIBLE : View.GONE);
         root.findViewById(R.id.noFriends).setVisibility(hasFriends ? View.GONE : View.VISIBLE);
         showStatus(root);
-        showRules(root);
+        showRule(root);
     }
 
-    private void showRules(View root) {
+    private void showRule(View root) {
         Context ctx = root.getContext();
-        Runnable refresh = () -> notifyItemChanged(0);
-        List<AutomationRule> rules = AutomationRules.load(ctx);
-        LinearLayout container = root.findViewById(R.id.rules);
-        container.removeAllViews();
-        for (AutomationRule rule : rules) {
-            View row = LayoutInflater.from(ctx).inflate(R.layout.row_rule, container, false);
-            String name = RuleDialog.name(ctx, rule);
-            ((TextView) row.findViewById(R.id.ruleName)).setText(name);
-            ((TextView) row.findViewById(R.id.ruleSummary)).setText(RuleDialog.summary(ctx, rule));
-            CompoundButton toggle = row.findViewById(R.id.ruleSwitch);
-            toggle.setVisibility(rule.isDefault() ? View.GONE : View.VISIBLE);
-            row.findViewById(R.id.ruleChevron).setVisibility(rule.isDefault() ? View.VISIBLE : View.GONE);
-            toggle.setContentDescription(name);
-            toggle.setChecked(rule.enabled);
-            toggle.setOnCheckedChangeListener((button, checked) -> {
-                rule.enabled = checked;
-                AutomationRules.save(ctx, rule);
-                root.post(refresh);
-            });
-            row.setOnClickListener(v -> RuleDialog.edit(ctx, rule, refresh));
-            container.addView(row);
-        }
-        root.findViewById(R.id.addRule).setOnClickListener(v -> {
-            if (rules.size() > AutomationRules.MAX_CUSTOM) {
-                Toast.makeText(ctx, ctx.getString(R.string.rule_limit, AutomationRules.MAX_CUSTOM),
-                        Toast.LENGTH_LONG).show();
-            } else {
-                RuleDialog.add(ctx, refresh);
-            }
-        });
+        AutomationRule rule = AutomationRules.load(ctx);
+        ((TextView) root.findViewById(R.id.ruleSummary)).setText(RuleDialog.summary(ctx, rule));
+        root.findViewById(R.id.openRule).setOnClickListener(v ->
+                RuleDialog.show(ctx, rule, () -> notifyItemChanged(0)));
     }
 
     private void showStatus(View root) {
@@ -117,8 +89,7 @@ final class SetupAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         LinearLayout container = root.findViewById(R.id.issues);
         container.removeAllViews();
         LayoutInflater inflater = LayoutInflater.from(ctx);
-        if (!blocked && (friendCanRequest || LocalCode.read(ctx) != null
-                || AutomationRules.hasActiveCustom(ctx))) {
+        if (!blocked && (friendCanRequest || LocalCode.read(ctx) != null)) {
             container.addView(issueCard(inflater, container, new ReadinessCheck.Issue(ReadinessCheck.Level.INFO,
                     ctx.getString(R.string.check_ok_title), ctx.getString(R.string.check_ok_body),
                     0, ReadinessCheck.Action.NONE), true));

@@ -18,20 +18,12 @@
     <LinearLayout android:id="@+id/issues" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:orientation="vertical" />
 
-    <!-- Automation rules: trigger, conditions and actions chosen by the pilot. -->
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="20dp" android:gravity="center_vertical" android:orientation="horizontal">
-        <TextView style="@style/SetupText.Title" android:layout_width="0dp" android:layout_weight="1"
-            android:layout_marginTop="0dp" android:text="@string/rules_title" />
-        <Button android:id="@+id/addRule" style="@style/Widget.MaterialComponents.Button"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:textAllCaps="false" app:cornerRadius="12dp" android:text="@string/rule_add"
-            app:icon="@drawable/ic_add_24" app:iconGravity="textStart" />
-    </LinearLayout>
+    <!-- What starts a reply, when it runs and what the phone does. -->
+    <TextView style="@style/SetupText.Title" android:layout_marginTop="20dp"
+        android:text="@string/rules_title" />
     <TextView style="@style/SetupText" android:textSize="14sp"
         android:textColor="@color/sms_text_secondary" android:text="@string/rules_hint" />
-    <LinearLayout android:id="@+id/rules" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:orientation="vertical" />
+    <include layout="@layout/row_rule" />
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/openCode" android:layout_marginTop="12dp"

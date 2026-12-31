@@ -54,20 +54,14 @@ public class SmsReceiver extends BroadcastReceiver {
 
             SmsRequest request = SmsRequest.parse(body.toString());
             if (request == null) {
-                AutomationRule custom = AutomationRules.match(context, sender, body.toString());
-                if (custom == null) {
-                    return;
-                }
-                request = SmsRequest.forRule(custom.id);
-                // Reply to the number the pilot entered, never to a similar one.
-                sender = custom.phone;
+                return;
             }
             if (!isAuthorized(context, request.uid, request.code)) {
                 Util.log("Emergency SMS request rejected by sharing settings");
                 return;
             }
-            AutomationRule rule = AutomationRules.find(context, request.ruleId());
-            if (rule == null || !AutomationRules.conditionsMet(context, rule)) {
+            AutomationRule rule = AutomationRules.load(context);
+            if (!AutomationRules.conditionsMet(context, rule)) {
                 Util.log("Emergency SMS request does not meet the rule's conditions");
                 return;
             }
@@ -100,10 +94,6 @@ public class SmsReceiver extends BroadcastReceiver {
     }
 
     static boolean isAuthorized(Context context, String uid, String code) {
-        if (SmsRequest.RULE.equals(uid)) {
-            AutomationRule rule = AutomationRules.find(context, code);
-            return rule != null && !rule.isDefault() && rule.enabled;
-        }
         if (SmsRequest.LOCAL.equals(uid)) {
             return code != null && code.equals(LocalCode.read(context));
         }
