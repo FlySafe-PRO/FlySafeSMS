@@ -9,8 +9,8 @@
     <string name="signin_with_google">Přihlásit se přes Google</string>
 
     <string name="friends_title">Přátelé</string>
-    <string name="sms_settings_title">Automaticky odpovídat mojí polohou</string>
-    <string name="sms_settings_desc">Když ti někdo s tvým povolením pošle SMS žádost o polohu, telefon sám odpoví SMS, i když je aplikace zavřená a obrazovka zamčená. Mobilní data nejsou potřeba, stačí mobilní signál. SMS mohou být zpoplatněny.</string>
+    <string name="sms_settings_title">Automatické nouzové SMS</string>
+    <string name="sms_settings_desc">Když schválený přítel nebo kdokoli s tvým soukromým kódem pošle žádost přes SMS, telefon zjistí tvou polohu a odešle ji zpět přes SMS, i když je zamčený. SMS mohou být zpoplatněny.</string>
     <string name="sms_roaming_title">Odpovídat i v roamingu v zahraničí</string>
 
     <string name="error_generic">Něco se pokazilo. Zkus to prosím znovu.</string>
@@ -41,14 +41,16 @@
     <string name="profile_phone_saved">Telefonní číslo bylo uloženo do profilu.</string>
     <string name="profile_phone_save_failed">Číslo se nepodařilo uložit na server. Je uloženo jen v telefonu.</string>
     <string name="profile_phone_save_in_progress">Ukládání telefonního čísla na server…</string>
-    <string name="emergency_reply_disclosure_title">Automatické nouzové SMS odpovědi</string>
+    <string name="emergency_reply_disclosure_title">Příjem a odesílání SMS</string>
     <string name="emergency_reply_in_progress">Zjišťování polohy pro nouzovou SMS odpověď</string>
-    <string name="emergency_reply_disclosure_body">FlySafe SMS kontroluje příchozí SMS, zda neobsahují žádosti od schválených přátel ve FlySafe nebo od kohokoli s tvým aktivním soukromým kódem. Na číslo odesílatele automaticky pošle tvoji aktuální nebo poslední známou polohu, i když je aplikace zavřená nebo se nepoužívá. Odpovědi můžeš vypnout, přítele zakázat nebo kód zrušit.</string>
-    <string name="permission_continue">Pokračovat</string>
+    <string name="emergency_reply_disclosure_body">FlySafe SMS v telefonu kontroluje text příchozích SMS a čísla odesílatelů, aby rozpoznala žádosti schválených přátel nebo kohokoli s tvým platným soukromým kódem. Ostatní zprávy ignoruje a SMS nenahrává na server.\n\nNa každou platnou žádost automaticky odešle tvou polohu přes SMS na číslo odesílatele, i když je aplikace zavřená. SMS mohou být zpoplatněny.</string>
+    <string name="permission_continue">Souhlasím</string>
     <string name="permission_not_now">Teď ne</string>
+    <string name="location_disclosure_title">Poloha pro nouzové odpovědi</string>
+    <string name="location_disclosure_body">FlySafe SMS shromažďuje údaje o poloze pro automatické odpovědi přes SMS v nouzi, i když je aplikace zavřená nebo se nepoužívá. Na každou oprávněnou žádost odešle aktuální nebo poslední známou polohu a čas měření přes SMS na číslo odesílatele. Odpověď může obsahovat i výšku, rychlost, směr a přesnost.</string>
     <string name="enable_background_location">Poloha na pozadí pro nouzové odpovědi</string>
     <string name="background_location_option">Povolit vždy</string>
-    <string name="enable_background_location_desc">Bez polohy na pozadí telefon neodpoví, když je FlySafe SMS zavřená nebo je obrazovka zamčená. Na další obrazovce vyber „%1$s“.</string>
+    <string name="enable_background_location_desc">Vyber „%1$s“, aby telefon mohl odpovědět i se zamčenou obrazovkou.</string>
     <string name="update_available_title">Je k dispozici aktualizace</string>
     <string name="update_available_message">Je k dispozici novější verze FlySafeSMS (%1$s). Máš verzi %2$s.</string>
     <string name="update_now">Stáhnout aktualizaci</string>
@@ -104,8 +106,7 @@
     <string name="check_no_sms_title">Toto zařízení nemůže přijímat SMS</string>
     <string name="check_no_sms_body">FlySafe SMS potřebuje telefon se SIM kartou. Nainstaluj ji do telefonu, který nosíš při létání.</string>
     <string name="check_replies_off_title">Automatické odpovědi jsou vypnuté</string>
-    <string name="check_replies_off_body">Telefon ignoruje všechny žádosti o polohu, od přátel i se soukromým kódem.</string>
-    <string name="check_replies_off_action">Zapnout odpovědi</string>
+    <string name="check_replies_off_body">Pokud má telefon odpovídat na žádosti, zapni přepínač nahoře. Stále můžeš požádat přítele o polohu.</string>
     <string name="check_sms_permission_title">Chybí oprávnění pro SMS</string>
     <string name="check_sms_permission_body">Bez něj FlySafe SMS nevidí příchozí žádosti a nemůže poslat tvoji polohu zpět.</string>
     <string name="check_permission_action">Povolit oprávnění</string>

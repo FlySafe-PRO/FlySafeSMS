@@ -9,8 +9,8 @@
     <string name="signin_with_google">Zaloguj się przez Google</string>
 
     <string name="friends_title">Znajomi</string>
-    <string name="sms_settings_title">Automatycznie odpowiadaj moją lokalizacją</string>
-    <string name="sms_settings_desc">Gdy upoważniona osoba wyśle ci SMS z żądaniem lokalizacji, telefon sam odpowie SMS-em, nawet gdy aplikacja jest zamknięta, a ekran zablokowany. Dane mobilne nie są potrzebne, wystarczy zasięg sieci komórkowej. Mogą obowiązywać opłaty za SMS.</string>
+    <string name="sms_settings_title">Automatyczne SMS-y alarmowe</string>
+    <string name="sms_settings_desc">Gdy upoważniony znajomy lub osoba z Twoim prywatnym kodem wyśle prośbę SMS-em, telefon ustali Twoją lokalizację i odeśle ją SMS-em, nawet przy zablokowanym ekranie. SMS-y mogą być płatne.</string>
     <string name="sms_roaming_title">Odpowiadaj też w roamingu za granicą</string>
 
     <string name="error_generic">Coś poszło nie tak. Spróbuj ponownie.</string>
@@ -41,14 +41,16 @@
     <string name="profile_phone_saved">Numer telefonu zapisano w profilu.</string>
     <string name="profile_phone_save_failed">Nie udało się zapisać numeru na serwerze. Zapisano tylko lokalnie.</string>
     <string name="profile_phone_save_in_progress">Zapisywanie numeru telefonu na serwerze…</string>
-    <string name="emergency_reply_disclosure_title">Automatyczne awaryjne odpowiedzi SMS</string>
+    <string name="emergency_reply_disclosure_title">Odbieranie i wysyłanie SMS-ów</string>
     <string name="emergency_reply_in_progress">Ustalanie lokalizacji do awaryjnej odpowiedzi SMS</string>
-    <string name="emergency_reply_disclosure_body">FlySafe SMS sprawdza przychodzące SMS-y pod kątem żądań od zatwierdzonych znajomych z FlySafe lub od każdego, kto ma twój aktywny prywatny kod. Automatycznie wysyła twoją bieżącą lub ostatnią znaną lokalizację na numer nadawcy, nawet gdy aplikacja jest zamknięta lub nieużywana. Możesz wyłączyć odpowiedzi, zablokować znajomego lub unieważnić kod.</string>
-    <string name="permission_continue">Dalej</string>
+    <string name="emergency_reply_disclosure_body">FlySafe SMS sprawdza na telefonie treść przychodzących SMS-ów i numery nadawców, aby rozpoznać prośby upoważnionych znajomych lub osób z Twoim aktywnym kodem prywatnym. Ignoruje pozostałe wiadomości i nie przesyła SMS-ów na serwer.\n\nNa każdą poprawną prośbę automatycznie odsyła Twoją lokalizację SMS-em na numer nadawcy, nawet gdy aplikacja jest zamknięta. SMS-y mogą być płatne.</string>
+    <string name="permission_continue">Zgadzam się</string>
     <string name="permission_not_now">Nie teraz</string>
+    <string name="location_disclosure_title">Lokalizacja w nagłych wypadkach</string>
+    <string name="location_disclosure_body">FlySafe SMS zbiera dane o lokalizacji, by automatycznie odpowiadać SMS-em w nagłych wypadkach, nawet gdy aplikacja jest zamknięta lub nieużywana. Na każdą upoważnioną prośbę wysyła SMS-em bieżącą lub ostatnią znaną lokalizację i czas pomiaru na numer nadawcy. Odpowiedź może zawierać wysokość, prędkość, kierunek i dokładność.</string>
     <string name="enable_background_location">Lokalizacja w tle do odpowiedzi awaryjnych</string>
     <string name="background_location_option">Zezwalaj zawsze</string>
-    <string name="enable_background_location_desc">Bez lokalizacji w tle telefon nie odpowie, gdy FlySafe SMS jest zamknięta lub ekran jest zablokowany. Na następnym ekranie wybierz „%1$s”.</string>
+    <string name="enable_background_location_desc">Wybierz „%1$s”, by telefon mógł odpowiadać przy zablokowanym ekranie.</string>
     <string name="update_available_title">Dostępna aktualizacja</string>
     <string name="update_available_message">Dostępna jest nowsza wersja FlySafeSMS (%1$s). Masz wersję %2$s.</string>
     <string name="update_now">Pobierz aktualizację</string>
@@ -104,8 +106,7 @@
     <string name="check_no_sms_title">To urządzenie nie może odbierać SMS</string>
     <string name="check_no_sms_body">FlySafe SMS wymaga telefonu z kartą SIM. Zainstaluj ją na telefonie, który zabierasz na loty.</string>
     <string name="check_replies_off_title">Automatyczne odpowiedzi są wyłączone</string>
-    <string name="check_replies_off_body">Telefon ignoruje wszystkie żądania lokalizacji, od znajomych i z prywatnych kodów.</string>
-    <string name="check_replies_off_action">Włącz odpowiedzi</string>
+    <string name="check_replies_off_body">Włącz przełącznik powyżej, aby telefon odpowiadał na prośby. Nadal możesz poprosić znajomego o lokalizację.</string>
     <string name="check_sms_permission_title">Brak uprawnienia SMS</string>
     <string name="check_sms_permission_body">Bez niego FlySafe SMS nie widzi przychodzących żądań i nie może odesłać twojej lokalizacji.</string>
     <string name="check_permission_action">Przyznaj uprawnienia</string>

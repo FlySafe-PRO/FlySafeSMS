@@ -113,10 +113,7 @@ public class LoginActivity extends AppCompatActivity {
 
             // Exchange Google ID token for a FlySafe session.
             StringRequest cfrm = new StringRequest(Request.Method.GET, Util.API_ENDPOINT + "/google/login2/" + idToken,
-                    response -> {
-                        Util.log(response);
-                        parse(response);
-                    }, error -> showError(getResources().getString(R.string.error_generic))
+                    this::parse, error -> showError(getResources().getString(R.string.error_generic))
             );
 
             cfrm.setRetryPolicy(new DefaultRetryPolicy(5000, DefaultRetryPolicy.DEFAULT_MAX_RETRIES, DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
@@ -144,7 +141,6 @@ public class LoginActivity extends AppCompatActivity {
 
         StringRequest postRequest = new StringRequest(Request.Method.POST, Util.API_ENDPOINT + "/user/login/",
                 response -> {
-                    Util.log(response);
                     parse(response);
                     signin.setEnabled(true);
                 },
@@ -178,6 +174,9 @@ public class LoginActivity extends AppCompatActivity {
             }
 
             if (obj.has("uid")) {
+                // New sign-ins opt in on this phone. Existing sessions skip this path,
+                // preserving even a previously implicit "on" setting across upgrades.
+                Util.save(this, "pref_sms_loc", false);
                 PrivatePref.save(this, "user", response);
                 loggedin();
                 return true;

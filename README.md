@@ -23,6 +23,10 @@ FlySafeSMS lets trusted contacts request a paragliding pilot’s location by SMS
 - Edge-to-edge UI with dark mode support
 
 ## How It Works
+On a new sign-in, turn on automatic emergency SMS replies at the top of the main screen. Choose whether to allow replies while roaming. The app explains SMS, location and background location separately before each Android prompt. Declining a step pauses setup. Use the permission warning on the main screen to try again. Upgrades keep the existing signed-in pilot’s reply settings.
+
+Approve a friend or generate a private code above the friends list. Test the rule before flying. A request can still be sent through the regular SMS app when automatic replies are off.
+
 FlySafeSMS verifies incoming friend requests against the cached list of contacts you have allowed to request your location. If authorized, it sends the reply to the number Android reported as the SMS sender. The pilot can leave the app in the background with the screen locked.
 
 ### Critical Behavior Details

@@ -83,6 +83,7 @@ public class SmsReceiver extends BroadcastReceiver {
 
     static boolean canReply(Context context) {
         if (!Util.getBoolean(context, "pref_sms_loc", true)
+                || PrivatePref.getString(context, "user", "").isEmpty()
                 || ContextCompat.checkSelfPermission(context, Manifest.permission.SEND_SMS)
                     != PackageManager.PERMISSION_GRANTED) {
             return false;

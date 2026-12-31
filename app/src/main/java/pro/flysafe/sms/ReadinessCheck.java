@@ -20,7 +20,7 @@ import pro.flysafe.sms.util.Util;
 final class ReadinessCheck {
     enum Level { BLOCKER, WARNING, INFO }
 
-    enum Action { NONE, TURN_ON_REPLIES, ALLOW_ROAMING, GRANT_PERMISSIONS, BACKGROUND_LOCATION,
+    enum Action { NONE, ALLOW_ROAMING, GRANT_PERMISSIONS, BACKGROUND_LOCATION,
         APP_SETTINGS, LOCATION_SETTINGS, BATTERY_SETTINGS }
 
     interface Fixer {
@@ -56,20 +56,22 @@ final class ReadinessCheck {
         }
         if (!repliesOn) {
             issues.add(issue(ctx, Level.BLOCKER, R.string.check_replies_off_title, R.string.check_replies_off_body,
-                    R.string.check_replies_off_action, Action.TURN_ON_REPLIES));
+                    0, Action.NONE));
+            return issues;
         }
-        if (!granted(ctx, Manifest.permission.RECEIVE_SMS) || !granted(ctx, Manifest.permission.SEND_SMS)) {
+        boolean sms = granted(ctx, Manifest.permission.RECEIVE_SMS) && granted(ctx, Manifest.permission.SEND_SMS);
+        if (!sms) {
             issues.add(issue(ctx, Level.BLOCKER, R.string.check_sms_permission_title,
                     R.string.check_sms_permission_body, R.string.check_permission_action, Action.GRANT_PERMISSIONS));
         }
 
         boolean fine = granted(ctx, Manifest.permission.ACCESS_FINE_LOCATION);
         boolean coarse = granted(ctx, Manifest.permission.ACCESS_COARSE_LOCATION);
-        if (!fine && !coarse) {
+        if (sms && !fine && !coarse) {
             issues.add(new Issue(Level.BLOCKER, ctx.getString(R.string.check_location_permission_title),
                     ctx.getString(R.string.check_location_permission_body, backgroundOptionLabel(ctx)),
                     R.string.check_permission_action, Action.GRANT_PERMISSIONS));
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+        } else if (sms && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
                 && !granted(ctx, Manifest.permission.ACCESS_BACKGROUND_LOCATION)) {
             issues.add(new Issue(Level.BLOCKER,
                     ctx.getString(R.string.check_background_title, backgroundOptionLabel(ctx)),
@@ -84,7 +86,7 @@ final class ReadinessCheck {
         }
 
         TelephonyManager telephony = ctx.getSystemService(TelephonyManager.class);
-        if (repliesOn && telephony != null && telephony.isNetworkRoaming()
+        if (telephony != null && telephony.isNetworkRoaming()
                 && !Util.getBoolean(ctx, "pref_sms_roaming", true)) {
             issues.add(issue(ctx, Level.BLOCKER, R.string.check_roaming_title, R.string.check_roaming_body,
                     R.string.check_roaming_action, Action.ALLOW_ROAMING));

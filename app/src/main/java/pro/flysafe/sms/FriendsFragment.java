@@ -53,7 +53,6 @@ public class FriendsFragment extends Fragment {
     private RequestQueue queue;
     private SwipeRefreshLayout swipeRefreshLayout;
     private SetupAdapter setup;
-    private FooterAdapter footer;
 
     @Nullable
     @Override
@@ -82,8 +81,7 @@ public class FriendsFragment extends Fragment {
                 ((ReadinessCheck.Fixer) getActivity()).fix(action);
             }
         });
-        footer = new FooterAdapter(this::refreshStatus);
-        list.setAdapter(new ConcatAdapter(setup, adapter, footer));
+        list.setAdapter(new ConcatAdapter(setup, adapter, new FooterAdapter()));
         attachSwipeToDelete(list);
 
         swipeRefreshLayout = root.findViewById(R.id.swipeRefresh);
@@ -340,7 +338,6 @@ public class FriendsFragment extends Fragment {
     /** Re-runs the readiness check and private code state after settings may have changed. */
     void refreshStatus() {
         setup.notifyItemChanged(0);
-        footer.notifyItemChanged(0);
     }
 
     private void attachSwipeToDelete(RecyclerView list) {

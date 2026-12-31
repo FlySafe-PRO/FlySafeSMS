@@ -28,17 +28,6 @@ import pro.flysafe.sms.util.Util;
 
 public class MainActivity extends AppCompatActivity implements ReadinessCheck.Fixer {
 
-    private static final int PERMISSION_REQ = 1010;
-    private static final int BACKGROUND_LOCATION_REQ = 1011;
-    private static final String PREF_PERMISSIONS_ASKED = "pref_reply_permissions_asked";
-    private static final String PREF_BACKGROUND_ASKED = "pref_background_location_asked";
-    private static final String[] REPLY_PERMISSIONS = {
-            Manifest.permission.RECEIVE_SMS,
-            Manifest.permission.SEND_SMS,
-            Manifest.permission.ACCESS_FINE_LOCATION,
-            Manifest.permission.ACCESS_COARSE_LOCATION
-    };
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -67,8 +56,7 @@ public class MainActivity extends AppCompatActivity implements ReadinessCheck.Fi
                     .commit();
         }
 
-        // Request all SMS + location permissions up front to enable auto-replies.
-        requestPermissionsIfNeeded();
+        // Only a user enabling replies or tapping a readiness action starts setup.
         UpdateChecker.checkForUpdateIfNeeded(this);
     }
 
@@ -82,12 +70,14 @@ public class MainActivity extends AppCompatActivity implements ReadinessCheck.Fi
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == R.id.action_settings) {
+            boolean wasOn = Util.getBoolean(this, "pref_sms_loc", true);
             ReplySettingsDialog.show(this, () -> {
                 androidx.fragment.app.Fragment fragment =
                         getSupportFragmentManager().findFragmentById(R.id.fragmentContainer);
                 if (fragment instanceof FriendsFragment) {
                     ((FriendsFragment) fragment).refreshStatus();
                 }
+                if (!wasOn) explainNextPermission();
             });
             return true;
         }
@@ -132,28 +122,12 @@ public class MainActivity extends AppCompatActivity implements ReadinessCheck.Fi
     public void fix(ReadinessCheck.Action action) {
         switch (action) {
             case GRANT_PERMISSIONS:
-                if (replyPermissionsBlocked()) {
-                    openAppSettings();
-                } else {
-                    showReplyDisclosure();
-                }
-                break;
             case BACKGROUND_LOCATION:
-                if (!hasReplyPermissions()) {
-                    showReplyDisclosure();
-                } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
-                        && Util.getInt(this, PREF_BACKGROUND_ASKED, 0) < 2) {
-                    showBackgroundDisclosure();
-                } else {
-                    android.widget.Toast.makeText(this,
-                            getString(R.string.check_background_settings_hint,
-                                    ReadinessCheck.backgroundOptionLabel(this)),
-                            android.widget.Toast.LENGTH_LONG).show();
-                    openAppSettings();
-                }
+                explainNextPermission();
                 break;
             case APP_SETTINGS:
-                openAppSettings();
+                // Upgrading approximate to precise location also needs a disclosure.
+                showDisclosure(ReplyPermission.LOCATION, true);
                 break;
             case LOCATION_SETTINGS:
                 openSettings(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
@@ -164,20 +138,6 @@ public class MainActivity extends AppCompatActivity implements ReadinessCheck.Fi
             default:
                 break;
         }
-    }
-
-    private boolean replyPermissionsBlocked() {
-        // Android stops showing the prompt after repeated denials; only Settings can grant it then.
-        if (!Util.getBoolean(this, PREF_PERMISSIONS_ASKED, false)) {
-            return false;
-        }
-        for (String permission : REPLY_PERMISSIONS) {
-            if (!hasPermission(permission)
-                    && ActivityCompat.shouldShowRequestPermissionRationale(this, permission)) {
-                return false;
-            }
-        }
-        return true;
     }
 
     private void openAppSettings() {
@@ -193,69 +153,80 @@ public class MainActivity extends AppCompatActivity implements ReadinessCheck.Fi
         }
     }
 
-    private void requestPermissionsIfNeeded() {
-        if (hasReplyPermissions()) {
-            requestBackgroundLocationIfNeeded();
-        } else {
-            showReplyDisclosure();
-        }
-    }
-
-    private void showReplyDisclosure() {
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.emergency_reply_disclosure_title)
-                .setMessage(R.string.emergency_reply_disclosure_body)
-                .setPositiveButton(R.string.permission_continue, (dialog, which) -> {
-                    Util.save(this, PREF_PERMISSIONS_ASKED, true);
-                    ActivityCompat.requestPermissions(this, REPLY_PERMISSIONS, PERMISSION_REQ);
-                })
-                .setNegativeButton(R.string.permission_not_now, null)
-                .show();
-    }
-
-    private boolean hasReplyPermissions() {
-        return hasPermission(Manifest.permission.RECEIVE_SMS)
-                && hasPermission(Manifest.permission.SEND_SMS)
-                && (hasPermission(Manifest.permission.ACCESS_FINE_LOCATION)
-                    || hasPermission(Manifest.permission.ACCESS_COARSE_LOCATION));
-    }
-
     private boolean hasPermission(String permission) {
         return ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED;
     }
 
-    private void requestBackgroundLocationIfNeeded() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            return;
-        }
-        if (hasPermission(Manifest.permission.ACCESS_BACKGROUND_LOCATION)) {
-            return;
-        }
-        showBackgroundDisclosure();
+    private ReplyPermission nextPermission() {
+        boolean needsBackground = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q;
+        return ReplyPermission.next(hasPermission(Manifest.permission.RECEIVE_SMS),
+                hasPermission(Manifest.permission.SEND_SMS),
+                hasPermission(Manifest.permission.ACCESS_FINE_LOCATION),
+                hasPermission(Manifest.permission.ACCESS_COARSE_LOCATION),
+                needsBackground, needsBackground && hasPermission(Manifest.permission.ACCESS_BACKGROUND_LOCATION));
     }
 
-    private void showBackgroundDisclosure() {
+    private boolean requiresSettings(ReplyPermission step) {
+        if (!Util.getBoolean(this, step.askedKey, false)) return false;
+        for (String permission : step.permissions) {
+            if (!hasPermission(permission) && ActivityCompat.shouldShowRequestPermissionRationale(this, permission)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private void explainNextPermission() {
+        ReplyPermission step = nextPermission();
+        if (step != null && Util.getBoolean(this, "pref_sms_loc", true)) {
+            showDisclosure(step, requiresSettings(step));
+        }
+    }
+
+    private void showDisclosure(ReplyPermission step, boolean settings) {
+        int title;
+        String body;
+        switch (step) {
+            case SMS:
+                title = R.string.emergency_reply_disclosure_title;
+                body = getString(R.string.emergency_reply_disclosure_body);
+                break;
+            case LOCATION:
+                title = R.string.location_disclosure_title;
+                body = getString(R.string.location_disclosure_body);
+                break;
+            case BACKGROUND:
+                title = R.string.enable_background_location;
+                body = getString(R.string.location_disclosure_body) + "\n\n"
+                        + getString(settings ? R.string.check_background_settings_hint
+                                : R.string.enable_background_location_desc,
+                                ReadinessCheck.backgroundOptionLabel(this));
+                break;
+            default:
+                return;
+        }
+
         new AlertDialog.Builder(this)
-                .setTitle(R.string.enable_background_location)
-                .setMessage(getString(R.string.enable_background_location_desc,
-                        ReadinessCheck.backgroundOptionLabel(this)))
-                .setPositiveButton(R.string.permission_continue, (dialog, which) -> {
-                    Util.save(this, PREF_BACKGROUND_ASKED, Util.getInt(this, PREF_BACKGROUND_ASKED, 0) + 1);
-                    ActivityCompat.requestPermissions(
-                            this,
-                            new String[] { Manifest.permission.ACCESS_BACKGROUND_LOCATION },
-                            BACKGROUND_LOCATION_REQ
-                    );
-                })
+                .setTitle(title)
+                .setMessage(body)
                 .setNegativeButton(R.string.permission_not_now, null)
+                .setPositiveButton(settings ? R.string.check_open_settings_action : R.string.permission_continue,
+                        (dialog, which) -> {
+                            if (settings) {
+                                openAppSettings();
+                            } else if (step == nextPermission()) {
+                                Util.save(this, step.askedKey, true);
+                                ActivityCompat.requestPermissions(this, step.permissions, step.requestCode);
+                            }
+                        })
                 .show();
     }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == PERMISSION_REQ && hasReplyPermissions()) {
-            requestBackgroundLocationIfNeeded();
+        if (ReplyPermission.shouldContinue(requestCode, grantResults.length, nextPermission())) {
+            explainNextPermission();
         }
     }
 

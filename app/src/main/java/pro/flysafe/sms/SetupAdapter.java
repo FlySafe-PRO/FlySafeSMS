@@ -20,7 +20,7 @@ import java.util.List;
 
 import pro.flysafe.sms.util.Util;
 
-/** Top of the main screen: reply readiness, then the friends heading. */
+/** Reply controls, readiness and the private code stay above the friends list. */
 final class SetupAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private final View.OnClickListener addFriend;
     private final ReadinessCheck.Fixer fixer;
@@ -49,6 +49,17 @@ final class SetupAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
         View root = holder.itemView;
+        Context ctx = root.getContext();
+        boolean wasOn = Util.getBoolean(ctx, "pref_sms_loc", true);
+        ReplySettingsDialog.bind(root, () -> {
+            notifyItemChanged(0);
+            if (!wasOn && Util.getBoolean(ctx, "pref_sms_loc", true)) {
+                fixer.fix(ReadinessCheck.Action.GRANT_PERMISSIONS);
+            }
+        });
+        ((TextView) root.findViewById(R.id.codeState)).setText(
+                LocalCode.read(ctx) == null ? R.string.code_row_off : R.string.code_row_on);
+        root.findViewById(R.id.openCode).setOnClickListener(v -> CodeDialog.show(ctx, () -> notifyItemChanged(0)));
         root.findViewById(R.id.addFriend).setOnClickListener(addFriend);
         root.findViewById(R.id.friendsHint).setVisibility(hasFriends ? View.VISIBLE : View.GONE);
         root.findViewById(R.id.noFriends).setVisibility(hasFriends ? View.GONE : View.VISIBLE);
@@ -69,7 +80,7 @@ final class SetupAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         LinearLayout container = root.findViewById(R.id.issues);
         container.removeAllViews();
         LayoutInflater inflater = LayoutInflater.from(ctx);
-        if (!blocked) {
+        if (!blocked && (friendCanRequest || LocalCode.read(ctx) != null)) {
             container.addView(issueCard(inflater, container, new ReadinessCheck.Issue(ReadinessCheck.Level.INFO,
                     ctx.getString(R.string.check_ok_title), ctx.getString(R.string.check_ok_body),
                     0, ReadinessCheck.Action.NONE), true));
@@ -131,10 +142,7 @@ final class SetupAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     }
 
     private void fix(Context ctx, ReadinessCheck.Action action) {
-        if (action == ReadinessCheck.Action.TURN_ON_REPLIES) {
-            Util.save(ctx, "pref_sms_loc", true);
-            notifyItemChanged(0);
-        } else if (action == ReadinessCheck.Action.ALLOW_ROAMING) {
+        if (action == ReadinessCheck.Action.ALLOW_ROAMING) {
             Util.save(ctx, "pref_sms_roaming", true);
             notifyItemChanged(0);
         } else if (fixer != null) {

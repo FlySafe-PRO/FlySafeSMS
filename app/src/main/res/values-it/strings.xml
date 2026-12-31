@@ -9,8 +9,8 @@
     <string name="signin_with_google">Accedi con Google</string>
 
     <string name="friends_title">Amici</string>
-    <string name="sms_settings_title">Rispondi automaticamente con la mia posizione</string>
-    <string name="sms_settings_desc">Quando una persona autorizzata ti invia una richiesta di posizione via SMS, il telefono risponde da solo via SMS, anche con l’app chiusa e lo schermo bloccato. Non servono dati mobili, basta il segnale della rete mobile. Potrebbero essere applicati costi per gli SMS.</string>
+    <string name="sms_settings_title">SMS automatici di emergenza</string>
+    <string name="sms_settings_desc">Quando un amico autorizzato o chiunque abbia il tuo codice privato invia una richiesta via SMS, il telefono rileva la tua posizione e risponde via SMS anche se è bloccato. Gli SMS possono essere a pagamento.</string>
     <string name="sms_roaming_title">Rispondi anche in roaming all’estero</string>
 
     <string name="error_generic">Qualcosa è andato storto. Riprova.</string>
@@ -41,14 +41,16 @@
     <string name="profile_phone_saved">Numero di telefono salvato nel profilo.</string>
     <string name="profile_phone_save_failed">Impossibile salvare il numero sul server. Salvato solo su questo telefono.</string>
     <string name="profile_phone_save_in_progress">Salvataggio del numero sul server…</string>
-    <string name="emergency_reply_disclosure_title">Risposte SMS automatiche di emergenza</string>
+    <string name="emergency_reply_disclosure_title">Ricevere e inviare SMS</string>
     <string name="emergency_reply_in_progress">Ricerca della posizione per una risposta SMS di emergenza</string>
-    <string name="emergency_reply_disclosure_body">FlySafe SMS controlla gli SMS in arrivo per trovare richieste da amici FlySafe approvati o da chiunque abbia il tuo codice privato attivo. Invia automaticamente la tua posizione attuale o l’ultima posizione nota al numero mittente, anche quando l’app è chiusa o non in uso. Puoi disattivare le risposte, disattivare un amico o revocare il codice.</string>
-    <string name="permission_continue">Continua</string>
+    <string name="emergency_reply_disclosure_body">FlySafe SMS controlla sul telefono il testo e il numero del mittente degli SMS in arrivo per riconoscere le richieste degli amici autorizzati o di chiunque abbia il tuo codice privato attivo. Ignora gli altri messaggi e non carica gli SMS sul server.\n\nPer ogni richiesta valida invia automaticamente la tua posizione via SMS al numero del mittente, anche quando l’app è chiusa. Gli SMS possono essere a pagamento.</string>
+    <string name="permission_continue">Accetto</string>
     <string name="permission_not_now">Non ora</string>
+    <string name="location_disclosure_title">Posizione per le emergenze</string>
+    <string name="location_disclosure_body">FlySafe SMS raccoglie dati sulla posizione per rispondere automaticamente via SMS in caso di emergenza, anche quando l’app è chiusa o non in uso. Per ogni richiesta autorizzata invia via SMS la posizione attuale o l’ultima nota e l’ora del rilevamento al numero del richiedente. La risposta può includere quota, velocità, direzione e precisione.</string>
     <string name="enable_background_location">Posizione in background per le risposte di emergenza</string>
     <string name="background_location_option">Consenti sempre</string>
-    <string name="enable_background_location_desc">Senza la posizione in background, il telefono non risponde quando FlySafe SMS è chiusa o lo schermo è bloccato. Nella schermata successiva seleziona “%1$s”.</string>
+    <string name="enable_background_location_desc">Scegli “%1$s” per consentire al telefono di rispondere anche con lo schermo bloccato.</string>
     <string name="update_available_title">Aggiornamento disponibile</string>
     <string name="update_available_message">È disponibile una nuova versione di FlySafeSMS (%1$s). Tu hai la %2$s.</string>
     <string name="update_now">Scarica aggiornamento</string>
@@ -104,8 +106,7 @@
     <string name="check_no_sms_title">Questo dispositivo non può ricevere SMS</string>
     <string name="check_no_sms_body">FlySafe SMS richiede un telefono con SIM. Installala sul telefono che porti in volo.</string>
     <string name="check_replies_off_title">Le risposte automatiche sono disattivate</string>
-    <string name="check_replies_off_body">Il telefono ignora tutte le richieste di posizione, sia dagli amici sia dai codici privati.</string>
-    <string name="check_replies_off_action">Attiva le risposte</string>
+    <string name="check_replies_off_body">Attiva l’interruttore in alto per rispondere alle richieste. Puoi comunque chiedere la posizione di un amico.</string>
     <string name="check_sms_permission_title">Manca l’autorizzazione SMS</string>
     <string name="check_sms_permission_body">Senza di essa, FlySafe SMS non vede le richieste in arrivo e non può inviare la tua posizione.</string>
     <string name="check_permission_action">Concedi autorizzazioni</string>

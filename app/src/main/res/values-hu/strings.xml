@@ -9,8 +9,8 @@
     <string name="signin_with_google">Bejelentkezés Google-fiókkal</string>
 
     <string name="friends_title">Barátok</string>
-    <string name="sms_settings_title">Automatikus válasz a helyzetemmel</string>
-    <string name="sms_settings_desc">Ha valaki, akit engedélyeztél, SMS-ben helyzetlekérést küld neked, a telefonod magától válaszol SMS-ben, akkor is, ha az app be van zárva és a képernyő le van zárva. Mobilnet nem kell, csak térerő. SMS-díj felmerülhet.</string>
+    <string name="sms_settings_title">Automatikus vészhelyzeti SMS</string>
+    <string name="sms_settings_desc">Ha egy engedélyezett barátod vagy a privát kódod birtokosa SMS-ben kérést küld, a telefonod zárolt állapotban is meghatározza és SMS-ben visszaküldi a helyzetedet. Az SMS díjköteles lehet.</string>
     <string name="sms_roaming_title">Válasz külföldön, roaming esetén is</string>
 
     <string name="error_generic">Hiba történt. Próbáld újra.</string>
@@ -41,14 +41,16 @@
     <string name="profile_phone_saved">A telefonszám elmentve a profilodba.</string>
     <string name="profile_phone_save_failed">Nem sikerült a szerverre menteni a telefonszámot. Csak helyben mentve.</string>
     <string name="profile_phone_save_in_progress">Telefonszám mentése a szerverre…</string>
-    <string name="emergency_reply_disclosure_title">Automatikus vészhelyzeti SMS-válaszok</string>
+    <string name="emergency_reply_disclosure_title">SMS fogadása és küldése</string>
     <string name="emergency_reply_in_progress">Helyzet meghatározása vészhelyzeti SMS-válaszhoz</string>
-    <string name="emergency_reply_disclosure_body">A FlySafe SMS ellenőrzi a bejövő SMS-eket, hogy van-e köztük lekérés jóváhagyott FlySafe-barátoktól vagy bárkitől, akinél megvan az aktív privát kódod. A jelenlegi vagy utolsó ismert helyzetedet automatikusan elküldi a küldő számra, akkor is, ha az app be van zárva vagy nincs használatban. A válaszokat kikapcsolhatod, egy barátot letilthatsz, a kódot visszavonhatod.</string>
-    <string name="permission_continue">Tovább</string>
+    <string name="emergency_reply_disclosure_body">A FlySafe SMS a telefonodon ellenőrzi a bejövő SMS-ek szövegét és a feladók számát, hogy felismerje az engedélyezett barátok vagy az aktív privát kódodat ismerők kéréseit. Más üzeneteket figyelmen kívül hagy, az SMS-eket nem tölti fel a szerverre.\n\nMinden érvényes kérésre automatikusan elküldi a helyzetedet SMS-ben a feladó számára akkor is, ha az alkalmazás be van zárva. Az SMS díjköteles lehet.</string>
+    <string name="permission_continue">Elfogadom</string>
     <string name="permission_not_now">Most nem</string>
+    <string name="location_disclosure_title">Helyadatok vészhelyzetben</string>
+    <string name="location_disclosure_body">A FlySafe SMS helyadatokat gyűjt az automatikus vészhelyzeti SMS-válaszokhoz akkor is, ha az alkalmazás be van zárva vagy nincs használatban. Minden engedélyezett kérésre SMS-ben elküldi az aktuális vagy az utolsó ismert helyzetedet és a mérés idejét a kérés feladójának. A válasz magasságot, sebességet, irányt és pontosságot is tartalmazhat.</string>
     <string name="enable_background_location">Háttérbeli helyadatok a vészhelyzeti válaszokhoz</string>
     <string name="background_location_option">Mindig engedélyezett</string>
-    <string name="enable_background_location_desc">Háttérbeli helyadatok nélkül a telefonod nem válaszol, amíg a FlySafe SMS be van zárva vagy a képernyő le van zárva. A következő képernyőn válaszd ezt: „%1$s”.</string>
+    <string name="enable_background_location_desc">A zárolt képernyő melletti válaszadáshoz válaszd ezt a lehetőséget: „%1$s”.</string>
     <string name="update_available_title">Frissítés érhető el</string>
     <string name="update_available_message">Újabb FlySafeSMS-verzió (%1$s) érhető el. A jelenlegi verziód: %2$s.</string>
     <string name="update_now">Frissítés letöltése</string>
@@ -104,8 +106,7 @@
     <string name="check_no_sms_title">Ez az eszköz nem tud SMS-t fogadni</string>
     <string name="check_no_sms_body">A FlySafe SMS-hez SIM-kártyás telefon kell. Arra a telefonra telepítsd, amelyiket repüléskor magadnál tartod.</string>
     <string name="check_replies_off_title">Az automatikus válaszok ki vannak kapcsolva</string>
-    <string name="check_replies_off_body">A telefonod minden helyzetlekérést figyelmen kívül hagy, a barátoktól és a privát kódokkal érkezőket is.</string>
-    <string name="check_replies_off_action">Válaszok bekapcsolása</string>
+    <string name="check_replies_off_body">Ha szeretnéd, hogy a telefon válaszoljon a kérésekre, kapcsold be a fenti kapcsolót. Továbbra is lekérheted egy barátod helyzetét.</string>
     <string name="check_sms_permission_title">Hiányzik az SMS-engedély</string>
     <string name="check_sms_permission_body">Enélkül a FlySafe SMS nem látja a bejövő lekéréseket, és nem tudja visszaküldeni a helyzetedet.</string>
     <string name="check_permission_action">Engedélyek megadása</string>

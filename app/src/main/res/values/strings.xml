@@ -9,8 +9,8 @@
     <string name="signin_with_google">Sign in with Google</string>
 
     <string name="friends_title">Friends</string>
-    <string name="sms_settings_title">Reply automatically with my location</string>
-    <string name="sms_settings_desc">When someone you allowed sends you a location request by SMS, your phone answers by SMS on its own, even when the app is closed and the screen is locked. No mobile data is needed, only mobile signal. SMS charges may apply.</string>
+    <string name="sms_settings_title">Emergency SMS automation</string>
+    <string name="sms_settings_desc">When an approved friend or anyone with your private code sends a request by SMS, your phone gets your location and texts it back, even while locked. SMS charges may apply.</string>
     <string name="sms_roaming_title">Also reply while roaming abroad</string>
 
     <string name="error_generic">Something went wrong. Please try again.</string>
@@ -42,14 +42,16 @@
     <string name="profile_phone_saved">Phone number saved to your profile.</string>
     <string name="profile_phone_save_failed">Could not save phone on server. Saved locally only.</string>
     <string name="profile_phone_save_in_progress">Saving phone number to server…</string>
-    <string name="emergency_reply_disclosure_title">Automatic emergency SMS replies</string>
+    <string name="emergency_reply_disclosure_title">Receive and send SMS</string>
     <string name="emergency_reply_in_progress">Finding location for an emergency SMS reply</string>
-    <string name="emergency_reply_disclosure_body">FlySafe SMS checks incoming SMS for requests from approved FlySafe friends or anyone with your active private code. It automatically sends your current or last known location to the sending number, even when the app is closed or not in use. You can turn replies off, disable a friend or revoke the code.</string>
-    <string name="permission_continue">Continue</string>
+    <string name="emergency_reply_disclosure_body">FlySafe SMS checks incoming SMS text and sender numbers on this phone for requests from approved friends or anyone with your active private code. It ignores other messages and does not upload your texts.\n\nFor each match, it automatically texts your location to the sending number, even when the app is closed. SMS charges may apply.</string>
+    <string name="permission_continue">I agree</string>
     <string name="permission_not_now">Not now</string>
+    <string name="location_disclosure_title">Location for emergency replies</string>
+    <string name="location_disclosure_body">FlySafe SMS collects location data to send automatic emergency SMS replies even when the app is closed or not in use. For each authorized request, it sends your current or last known location and the time of the fix by SMS to the requesting number. Replies can include altitude, speed, direction and accuracy.</string>
     <string name="enable_background_location">Background location for emergency replies</string>
     <string name="background_location_option">Allow all the time</string>
-    <string name="enable_background_location_desc">Without background location, your phone will not reply while FlySafe SMS is closed or the screen is locked. On the next screen, select “%1$s”.</string>
+    <string name="enable_background_location_desc">Choose “%1$s” so your phone can reply while the screen is locked.</string>
     <string name="update_available_title">Update available</string>
     <string name="update_available_message">A newer FlySafeSMS version (%1$s) is available. You are on %2$s.</string>
     <string name="update_now">Download update</string>
@@ -105,8 +107,7 @@
     <string name="check_no_sms_title">This device cannot receive SMS</string>
     <string name="check_no_sms_body">FlySafe SMS needs a phone with a SIM card. Install it on the phone you carry when flying.</string>
     <string name="check_replies_off_title">Automatic replies are off</string>
-    <string name="check_replies_off_body">Your phone ignores all location requests, from friends and from private codes.</string>
-    <string name="check_replies_off_action">Turn on replies</string>
+    <string name="check_replies_off_body">To let this phone answer requests, turn on the switch above. You can still ask a friend for their location.</string>
     <string name="check_sms_permission_title">SMS permission is missing</string>
     <string name="check_sms_permission_body">Without it, FlySafe SMS cannot see incoming requests or send your location back.</string>
     <string name="check_permission_action">Allow permissions</string>

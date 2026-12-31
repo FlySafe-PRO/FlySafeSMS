@@ -9,8 +9,8 @@
     <string name="signin_with_google">Prijava putem Googlea</string>
 
     <string name="friends_title">Prijatelji</string>
-    <string name="sms_settings_title">Automatski odgovori mojom lokacijom</string>
-    <string name="sms_settings_desc">Kad ti netko kome si to dopustio pošalje SMS zahtjev za lokaciju, tvoj telefon sam odgovori SMS-om, čak i kad je aplikacija zatvorena i zaslon zaključan. Mobilni podaci nisu potrebni, samo mobilni signal. SMS poruke se mogu naplatiti.</string>
+    <string name="sms_settings_title">Automatski SMS u nuždi</string>
+    <string name="sms_settings_desc">Kad prijatelj kojem si to dopustio ili netko s tvojim privatnim kodom pošalje zahtjev SMS-om, telefon utvrđuje tvoju lokaciju i šalje je natrag čak i kad je zaključan. SMS se može naplatiti.</string>
     <string name="sms_roaming_title">Odgovaraj i u roamingu u inozemstvu</string>
 
     <string name="error_generic">Nešto nije u redu. Pokušaj ponovno.</string>
@@ -41,14 +41,16 @@
     <string name="profile_phone_saved">Broj telefona spremljen je u tvoj profil.</string>
     <string name="profile_phone_save_failed">Broj nije spremljen na poslužitelj. Spremljen je samo na telefonu.</string>
     <string name="profile_phone_save_in_progress">Spremanje broja telefona na poslužitelj…</string>
-    <string name="emergency_reply_disclosure_title">Automatski SMS odgovori u hitnim slučajevima</string>
+    <string name="emergency_reply_disclosure_title">Primanje i slanje SMS poruka</string>
     <string name="emergency_reply_in_progress">Traženje lokacije za hitni SMS odgovor</string>
-    <string name="emergency_reply_disclosure_body">FlySafe SMS provjerava dolazne SMS poruke i traži zahtjeve odobrenih FlySafe prijatelja ili bilo koga s tvojim aktivnim privatnim kodom. Na broj pošiljatelja automatski šalje tvoju trenutnu ili zadnju poznatu lokaciju, čak i kad je aplikacija zatvorena ili se ne koristi. Odgovore možeš isključiti, prijatelju onemogućiti pristup ili opozvati kod.</string>
-    <string name="permission_continue">Nastavi</string>
+    <string name="emergency_reply_disclosure_body">FlySafe SMS na telefonu provjerava tekst dolaznih SMS poruka i brojeve pošiljatelja kako bi prepoznao zahtjeve odobrenih prijatelja ili bilo koga s tvojim aktivnim privatnim kodom. Ostale poruke zanemaruje i ne prenosi poruke na poslužitelj.\n\nNa svaki valjani zahtjev automatski šalje tvoju lokaciju SMS-om na broj pošiljatelja, čak i kad je aplikacija zatvorena. SMS se može naplatiti.</string>
+    <string name="permission_continue">Pristajem</string>
     <string name="permission_not_now">Ne sada</string>
+    <string name="location_disclosure_title">Lokacija za odgovore u nuždi</string>
+    <string name="location_disclosure_body">FlySafe SMS prikuplja podatke o lokaciji za automatske SMS odgovore u nuždi čak i kad je aplikacija zatvorena ili se ne upotrebljava. Za svaki odobreni zahtjev šalje tvoju trenutačnu ili posljednju poznatu lokaciju i vrijeme mjerenja SMS-om na broj pošiljatelja. Odgovor može sadržavati i visinu, brzinu, smjer i preciznost.</string>
     <string name="enable_background_location">Lokacija u pozadini za hitne odgovore</string>
     <string name="background_location_option">Dopusti cijelo vrijeme</string>
-    <string name="enable_background_location_desc">Bez lokacije u pozadini telefon neće odgovarati dok je FlySafe SMS zatvoren ili je zaslon zaključan. Na sljedećem zaslonu odaberi „%1$s“.</string>
+    <string name="enable_background_location_desc">Odaberi „%1$s” da telefon može odgovarati i kad je zaslon zaključan.</string>
     <string name="update_available_title">Dostupno je ažuriranje</string>
     <string name="update_available_message">Dostupna je novija verzija FlySafeSMS (%1$s). Trenutačno imaš %2$s.</string>
     <string name="update_now">Preuzmi ažuriranje</string>
@@ -104,8 +106,7 @@
     <string name="check_no_sms_title">Ovaj uređaj ne može primati SMS</string>
     <string name="check_no_sms_body">FlySafe SMS treba telefon sa SIM karticom. Instaliraj ga na telefon koji nosiš kad letiš.</string>
     <string name="check_replies_off_title">Automatski odgovori su isključeni</string>
-    <string name="check_replies_off_body">Tvoj telefon zanemaruje sve zahtjeve za lokaciju, i od prijatelja i putem privatnih kodova.</string>
-    <string name="check_replies_off_action">Uključi odgovore</string>
+    <string name="check_replies_off_body">Za odgovaranje na zahtjeve uključi gornji prekidač. I dalje možeš zatražiti lokaciju prijatelja.</string>
     <string name="check_sms_permission_title">Nedostaje dopuštenje za SMS</string>
     <string name="check_sms_permission_body">Bez njega FlySafe SMS ne vidi dolazne zahtjeve i ne može poslati tvoju lokaciju.</string>
     <string name="check_permission_action">Odobri dopuštenja</string>
