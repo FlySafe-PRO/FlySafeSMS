@@ -167,8 +167,7 @@
     <string name="rule_when_custom">%1$s wyśle SMS „%2$s”</string>
     <string name="rule_phone">Numer telefonu z kodem kraju</string>
     <string name="rule_phrase">Dokładna treść SMS-a</string>
-    <string name="rule_phrase_hint">SMS musi zawierać tylko ten tekst. Wielkość liter nie ma znaczenia. Wybierz coś, czego inni nie odgadną.</string>
-    <string name="rule_phrase_invalid">Wpisz od %1$d do %2$d znaków.</string>
+    <string name="rule_phrase_hint">Aplikacja tworzy ten kod, aby zwykła wiadomość nigdy nie uruchomiła reguły. Przekaż go osobie z tym numerem. Jej SMS musi zawierać tylko kod.</string>
     <string name="rule_battery_any">Dowolny poziom baterii</string>
     <string name="rule_battery_min">Bateria co najmniej %1$d%%</string>
     <string name="rule_no_roaming">Poza roamingiem</string>

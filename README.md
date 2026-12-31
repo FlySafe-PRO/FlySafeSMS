@@ -19,7 +19,7 @@ FlySafeSMS lets trusted contacts request a paragliding pilot’s location by SMS
 - In-app explanations of FlySafe vs FlySafe SMS, how to add friends, and fresh GPS vs last known requests
 - Add/remove friends and manage per-friend location sharing
 - Auto-reply to verified SMS requests (GPS or last-known)
-- Automation rules: choose the SMS trigger (friends and private code, or an exact text from a chosen number), the conditions (minimum battery level, roaming) and the actions (GPS reply, battery level in the reply, siren, flashing light). The siren and light are off by default, last one minute and stop when the phone is unlocked
+- Automation rules: choose the SMS trigger (friends and private code, or a random code the app creates for a chosen number), the conditions (minimum battery level, roaming) and the actions (GPS reply, battery level in the reply, siren, flashing light). The siren and light are off by default, last one minute and stop when the phone is unlocked
 - Emergency SMS request shortcuts
 - Edge-to-edge UI with dark mode support
 

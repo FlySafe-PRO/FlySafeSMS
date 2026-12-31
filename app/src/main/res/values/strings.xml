@@ -168,8 +168,7 @@
     <string name="rule_when_custom">%1$s sends the SMS “%2$s”</string>
     <string name="rule_phone">Phone number with country code</string>
     <string name="rule_phrase">Exact SMS text</string>
-    <string name="rule_phrase_hint">The SMS must contain only this text. Capital letters do not matter. Choose something others will not guess.</string>
-    <string name="rule_phrase_invalid">Enter %1$d to %2$d characters.</string>
+    <string name="rule_phrase_hint">The app creates this code so that an ordinary message can never trigger the rule. Give it to the person with this number. Their SMS must contain only the code.</string>
     <string name="rule_battery_any">Any battery level</string>
     <string name="rule_battery_min">Battery at %1$d%% or more</string>
     <string name="rule_no_roaming">Not roaming abroad</string>

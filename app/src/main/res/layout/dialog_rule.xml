@@ -13,11 +13,10 @@
             <EditText android:id="@+id/rulePhone" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="phone"
                 android:hint="@string/sms_enter_phone_hint" android:importantForAutofill="no" />
-            <TextView style="@style/SetupText" android:labelFor="@+id/rulePhrase" android:text="@string/rule_phrase" />
-            <EditText android:id="@+id/rulePhrase" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:minHeight="48dp"
-                android:inputType="text|textNoSuggestions" android:maxLength="100"
-                android:importantForAutofill="no" />
+            <TextView style="@style/SetupText" android:text="@string/rule_phrase" />
+            <TextView android:id="@+id/rulePhrase" style="@style/SetupText"
+                android:minHeight="48dp" android:gravity="center_vertical"
+                android:textIsSelectable="true" android:textSize="18sp" android:textStyle="bold" />
             <TextView style="@style/SetupText" android:textSize="13sp"
                 android:textColor="@color/sms_text_secondary" android:text="@string/rule_phrase_hint" />
         </LinearLayout>

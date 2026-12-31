@@ -167,8 +167,7 @@
     <string name="rule_when_custom">%1$s sendet die SMS „%2$s“</string>
     <string name="rule_phone">Telefonnummer mit Ländervorwahl</string>
     <string name="rule_phrase">Genauer SMS-Text</string>
-    <string name="rule_phrase_hint">Die SMS darf nur diesen Text enthalten. Gross- und Kleinschreibung spielt keine Rolle. Wähle etwas, das andere nicht erraten.</string>
-    <string name="rule_phrase_invalid">Gib %1$d bis %2$d Zeichen ein.</string>
+    <string name="rule_phrase_hint">Die App erstellt diesen Code, damit eine normale Nachricht die Regel nie auslöst. Gib ihn der Person mit dieser Nummer. Ihre SMS darf nur den Code enthalten.</string>
     <string name="rule_battery_any">Beliebiger Akkustand</string>
     <string name="rule_battery_min">Akku bei mindestens %1$d %%</string>
     <string name="rule_no_roaming">Nicht im Roaming</string>

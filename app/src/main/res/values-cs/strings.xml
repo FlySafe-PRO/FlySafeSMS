@@ -167,8 +167,7 @@
     <string name="rule_when_custom">%1$s pošle SMS „%2$s“</string>
     <string name="rule_phone">Telefonní číslo s předvolbou země</string>
     <string name="rule_phrase">Přesný text SMS</string>
-    <string name="rule_phrase_hint">SMS musí obsahovat jen tento text. Na velikosti písmen nezáleží. Zvol něco, co ostatní neuhodnou.</string>
-    <string name="rule_phrase_invalid">Zadej %1$d až %2$d znaků.</string>
+    <string name="rule_phrase_hint">Tento kód vytváří aplikace, aby pravidlo nikdy nespustila běžná zpráva. Dej ho osobě s tímto číslem. Její SMS musí obsahovat jen kód.</string>
     <string name="rule_battery_any">Jakýkoli stav baterie</string>
     <string name="rule_battery_min">Baterie alespoň %1$d %%</string>
     <string name="rule_no_roaming">Mimo roaming</string>

@@ -167,8 +167,7 @@
     <string name="rule_when_custom">%1$s elküldi a következő SMS-t: „%2$s”</string>
     <string name="rule_phone">Telefonszám országkóddal</string>
     <string name="rule_phrase">Pontos SMS-szöveg</string>
-    <string name="rule_phrase_hint">Az SMS csak ezt a szöveget tartalmazhatja. A kis- és nagybetű nem számít. Olyat válassz, amit mások nem találnak ki.</string>
-    <string name="rule_phrase_invalid">Adj meg %1$d–%2$d karaktert.</string>
+    <string name="rule_phrase_hint">Ezt a kódot az alkalmazás hozza létre, hogy hétköznapi üzenet soha ne indítsa el a szabályt. Add oda annak, akié ez a szám. Az SMS csak a kódot tartalmazhatja.</string>
     <string name="rule_battery_any">Bármilyen töltöttség</string>
     <string name="rule_battery_min">Töltöttség legalább %1$d%%</string>
     <string name="rule_no_roaming">Nem külföldi roamingban</string>

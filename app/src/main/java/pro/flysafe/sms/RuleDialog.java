@@ -7,6 +7,7 @@ import android.widget.ArrayAdapter;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
 
@@ -22,7 +23,9 @@ final class RuleDialog {
     }
 
     static void add(Context ctx, Runnable onChanged) {
-        show(ctx, new AutomationRule(UUID.randomUUID().toString()), true, onChanged);
+        AutomationRule rule = new AutomationRule(UUID.randomUUID().toString());
+        rule.phrase = AutomationRule.generatePhrase();
+        show(ctx, rule, true, onChanged);
     }
 
     static void edit(Context ctx, AutomationRule rule, Runnable onChanged) {
@@ -32,7 +35,7 @@ final class RuleDialog {
     private static void show(Context ctx, AutomationRule rule, boolean isNew, Runnable onChanged) {
         View root = LayoutInflater.from(ctx).inflate(R.layout.dialog_rule, null, false);
         EditText phone = root.findViewById(R.id.rulePhone);
-        EditText phrase = root.findViewById(R.id.rulePhrase);
+        TextView phrase = root.findViewById(R.id.rulePhrase);
         Spinner charge = root.findViewById(R.id.ruleBattery);
         CompoundButton roaming = root.findViewById(R.id.ruleRoaming);
         CompoundButton battery = root.findViewById(R.id.ruleBatteryReply);
@@ -73,20 +76,12 @@ final class RuleDialog {
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             if (!rule.isDefault()) {
                 String number = AutomationRule.normalizePhone(phone.getText().toString());
-                String text = AutomationRule.normalizePhrase(phrase.getText().toString());
                 if (!AutomationRule.isValidPhone(number)) {
                     phone.setError(ctx.getString(R.string.sms_enter_phone_invalid));
                     phone.requestFocus();
                     return;
                 }
-                if (!AutomationRule.isValidPhrase(text)) {
-                    phrase.setError(ctx.getString(R.string.rule_phrase_invalid,
-                            AutomationRule.MIN_PHRASE, AutomationRule.MAX_PHRASE));
-                    phrase.requestFocus();
-                    return;
-                }
                 rule.phone = number;
-                rule.phrase = text;
             }
             rule.minBattery = CHARGES[Math.max(0, charge.getSelectedItemPosition())];
             rule.roaming = roaming.isChecked();

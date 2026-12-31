@@ -14,22 +14,43 @@ public class AutomationRuleTest {
     }
 
     @Test public void onlyTheWholeTextTriggers() {
-        AutomationRule rule = rule("Where are you Jean");
-        assertTrue(rule.matchesText(" where  are you jean\n"));
-        assertFalse(rule.matchesText("Where are you Jean?"));
-        assertFalse(rule.matchesText("Re: Where are you Jean"));
+        AutomationRule rule = rule("FLYSAFE-7K4Q9MXA");
+        assertTrue(rule.matchesText(" flysafe-7k4q9mxa\n"));
+        assertFalse(rule.matchesText("FLYSAFE-7K4Q9MXA?"));
+        assertFalse(rule.matchesText("Re: FLYSAFE-7K4Q9MXA"));
     }
 
     @Test public void incompleteRulesNeverTrigger() {
         assertFalse(rule("").matchesText(""));
-        assertFalse(rule("abc").matchesText("abc"));
+        assertFalse(rule("FLYSAFE-").matchesText("FLYSAFE-"));
         AutomationRule standard = new AutomationRule(AutomationRule.DEFAULT_ID);
-        standard.phrase = "Where are you";
-        assertFalse(standard.matchesText("Where are you"));
+        standard.phrase = "FLYSAFE-7K4Q9MXA";
+        assertFalse(standard.matchesText("FLYSAFE-7K4Q9MXA"));
+    }
+
+    @Test public void ordinaryWordsNeverTrigger() {
+        for (String text : new String[]{"Where are you", "SOS GPS", "help", "FLYSAFE-WHERE"}) {
+            assertFalse(rule(text).matchesText(text));
+        }
+        for (int i = 0; i < 100; i++) {
+            String code = AutomationRule.generatePhrase();
+            assertTrue(code, rule(code).matchesText(code));
+        }
+    }
+
+    @Test public void existingRequestFormatsStillWork() {
+        SmsRequest friend = SmsRequest.parse("#FlySafe uid key GPS");
+        assertEquals("uid", friend.uid);
+        assertEquals("key", friend.code);
+        assertEquals("LastKnownLocation", SmsRequest.parse("#FlySafe uid key LastKnownLocation").type);
+        String code = SmsRequest.generateCode();
+        SmsRequest local = SmsRequest.parse(SmsRequest.localMessage(code));
+        assertEquals(SmsRequest.LOCAL, local.uid);
+        assertEquals(code, local.code);
     }
 
     @Test public void conditionsDecideWhetherTheRuleRuns() {
-        AutomationRule rule = rule("Where are you");
+        AutomationRule rule = rule("FLYSAFE-7K4Q9MXA");
         assertTrue(rule.conditionsMet(true, 1));
         rule.roaming = false;
         rule.minBattery = 30;

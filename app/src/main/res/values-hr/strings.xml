@@ -167,8 +167,7 @@
     <string name="rule_when_custom">%1$s pošalje SMS „%2$s“</string>
     <string name="rule_phone">Telefonski broj s pozivnim brojem države</string>
     <string name="rule_phrase">Točan tekst SMS-a</string>
-    <string name="rule_phrase_hint">SMS smije sadržavati samo ovaj tekst. Velika i mala slova nisu važna. Odaberi nešto što drugi neće pogoditi.</string>
-    <string name="rule_phrase_invalid">Unesi od %1$d do %2$d znakova.</string>
+    <string name="rule_phrase_hint">Aplikacija izrađuje ovaj kod kako obična poruka nikad ne bi pokrenula pravilo. Daj ga osobi s ovim brojem. Njezin SMS smije sadržavati samo kod.</string>
     <string name="rule_battery_any">Bilo koja razina baterije</string>
     <string name="rule_battery_min">Baterija na %1$d %% ili više</string>
     <string name="rule_no_roaming">Izvan roaminga</string>

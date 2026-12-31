@@ -4,8 +4,10 @@ package pro.flysafe.sms;
 final class AutomationRule {
     /** The rule for approved friends and the private code. It always exists. */
     static final String DEFAULT_ID = "default";
-    static final int MIN_PHRASE = 4;
-    static final int MAX_PHRASE = 100;
+    private static final String PREFIX = "FLYSAFE-";
+    // Without characters that are easily confused: 0 O 1 I L.
+    private static final String ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+    private static final int CODE_LENGTH = 8;
 
     final String id;
     boolean enabled = true;
@@ -45,8 +47,18 @@ final class AutomationRule {
         return phrase == null ? "" : phrase.trim().replaceAll("\\s+", " ");
     }
 
+    /** Triggers are always random codes, so no ordinary message can start a rule. */
+    static String generatePhrase() {
+        java.security.SecureRandom random = new java.security.SecureRandom();
+        StringBuilder code = new StringBuilder(PREFIX);
+        for (int i = 0; i < CODE_LENGTH; i++) {
+            code.append(ALPHABET.charAt(random.nextInt(ALPHABET.length())));
+        }
+        return code.toString();
+    }
+
     static boolean isValidPhrase(String phrase) {
-        return phrase.length() >= MIN_PHRASE && phrase.length() <= MAX_PHRASE;
+        return phrase.matches(PREFIX + "[" + ALPHABET + "]{" + CODE_LENGTH + "}");
     }
 
     /** The whole message must be the phrase, so quotes, forwards and replies never trigger a rule. */
