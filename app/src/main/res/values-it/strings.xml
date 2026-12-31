@@ -157,7 +157,7 @@
     <string name="rule_new">Nuova regola</string>
     <string name="rule_edit">Modifica regola</string>
     <string name="rule_save">Salva</string>
-    <string name="rule_delete">Elimina regola</string>
+    <string name="rule_delete">Elimina</string>
     <string name="rule_limit">Puoi aggiungere fino a %1$d regole.</string>
     <string name="rule_default_name">Amici e codice privato</string>
     <string name="rule_when">Quando</string>

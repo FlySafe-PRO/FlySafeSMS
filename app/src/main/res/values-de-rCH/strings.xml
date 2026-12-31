@@ -151,13 +151,13 @@
     <string name="friends_hint">Schalte den Schalter ein, damit eine Person deinen Standort anfragen kann. Tippe auf eine Person, um ihren anzufragen.</string>
     <string name="code_row_off">Aus. Für Leute ohne FlySafe: Sie schicken eine geheime Zeile an deine Nummer.</string>
     <string name="code_row_on">An. Jeder mit deiner Anfragezeile kann deinen Standort anfragen.</string>
-    <string name="rules_title">Automatisierungsregeln</string>
+    <string name="rules_title">Automatikregeln</string>
     <string name="rules_hint">Lege fest, was dein Handy auslöst, wann eine Regel gilt und was dein Handy tut.</string>
     <string name="rule_add">Regel hinzufügen</string>
     <string name="rule_new">Neue Regel</string>
     <string name="rule_edit">Regel bearbeiten</string>
     <string name="rule_save">Speichern</string>
-    <string name="rule_delete">Regel löschen</string>
+    <string name="rule_delete">Löschen</string>
     <string name="rule_limit">Du kannst bis zu %1$d Regeln hinzufügen.</string>
     <string name="rule_default_name">Freunde und privater Code</string>
     <string name="rule_when">Wenn</string>

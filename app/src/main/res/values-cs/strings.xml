@@ -157,7 +157,7 @@
     <string name="rule_new">Nové pravidlo</string>
     <string name="rule_edit">Upravit pravidlo</string>
     <string name="rule_save">Uložit</string>
-    <string name="rule_delete">Smazat pravidlo</string>
+    <string name="rule_delete">Smazat</string>
     <string name="rule_limit">Můžeš přidat nejvýše %1$d pravidel.</string>
     <string name="rule_default_name">Přátelé a soukromý kód</string>
     <string name="rule_when">Když</string>

@@ -157,7 +157,7 @@
     <string name="rule_new">Új szabály</string>
     <string name="rule_edit">Szabály szerkesztése</string>
     <string name="rule_save">Mentés</string>
-    <string name="rule_delete">Szabály törlése</string>
+    <string name="rule_delete">Törlés</string>
     <string name="rule_limit">Legfeljebb %1$d szabályt adhatsz hozzá.</string>
     <string name="rule_default_name">Barátok és privát kód</string>
     <string name="rule_when">Amikor</string>

@@ -157,7 +157,7 @@
     <string name="rule_new">Novo pravilo</string>
     <string name="rule_edit">Uredi pravilo</string>
     <string name="rule_save">Shrani</string>
-    <string name="rule_delete">Izbriši pravilo</string>
+    <string name="rule_delete">Izbriši</string>
     <string name="rule_limit">Dodaš lahko največ %1$d pravil.</string>
     <string name="rule_default_name">Prijatelji in zasebna koda</string>
     <string name="rule_when">Ko</string>

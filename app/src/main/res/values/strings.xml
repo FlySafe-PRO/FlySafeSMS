@@ -158,7 +158,7 @@
     <string name="rule_new">New rule</string>
     <string name="rule_edit">Edit rule</string>
     <string name="rule_save">Save</string>
-    <string name="rule_delete">Delete rule</string>
+    <string name="rule_delete">Delete</string>
     <string name="rule_limit">You can add up to %1$d rules.</string>
     <string name="rule_default_name">Friends and private code</string>
     <string name="rule_when">When</string>
