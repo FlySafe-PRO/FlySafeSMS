@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingStart="24dp" android:paddingTop="8dp"
+        android:paddingEnd="24dp" android:paddingBottom="8dp">
+
+        <TextView style="@style/RuleSection" android:layout_marginTop="0dp" android:text="@string/rule_when" />
+        <TextView android:id="@+id/defaultTrigger" style="@style/SetupText" android:text="@string/rule_when_default" />
+        <LinearLayout android:id="@+id/customTrigger" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView style="@style/SetupText" android:labelFor="@+id/rulePhone" android:text="@string/rule_phone" />
+            <EditText android:id="@+id/rulePhone" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="phone"
+                android:hint="@string/sms_enter_phone_hint" android:importantForAutofill="no" />
+            <TextView style="@style/SetupText" android:labelFor="@+id/rulePhrase" android:text="@string/rule_phrase" />
+            <EditText android:id="@+id/rulePhrase" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:minHeight="48dp"
+                android:inputType="text|textNoSuggestions" android:maxLength="100"
+                android:importantForAutofill="no" />
+            <TextView style="@style/SetupText" android:textSize="13sp"
+                android:textColor="@color/sms_text_secondary" android:text="@string/rule_phrase_hint" />
+        </LinearLayout>
+
+        <TextView style="@style/RuleSection" android:text="@string/rule_if" />
+        <Spinner android:id="@+id/ruleBattery" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="48dp"
+            android:contentDescription="@string/rule_if" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/ruleRoaming"
+            style="@style/RuleSwitch" android:text="@string/sms_roaming_title" />
+
+        <TextView style="@style/RuleSection" android:text="@string/rule_then" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/ruleLocation"
+            style="@style/RuleSwitch" android:checked="true" android:enabled="false"
+            android:text="@string/rule_action_location" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/ruleBatteryReply"
+            style="@style/RuleSwitch" android:text="@string/rule_action_battery" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/ruleSiren"
+            style="@style/RuleSwitch" android:text="@string/rule_action_siren" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/ruleLight"
+            style="@style/RuleSwitch" android:text="@string/rule_action_light" />
+        <TextView style="@style/SetupText" android:textSize="13sp"
+            android:textColor="@color/sms_text_secondary" android:text="@string/rule_alarm_note" />
+    </LinearLayout>
+</ScrollView>

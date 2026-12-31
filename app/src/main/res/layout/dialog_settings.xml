@@ -10,8 +10,4 @@
         android:textStyle="bold" android:text="@string/sms_settings_title" />
     <TextView style="@style/SetupText" android:textSize="14sp"
         android:textColor="@color/sms_text_secondary" android:text="@string/sms_settings_desc" />
-    <com.google.android.material.switchmaterial.SwitchMaterial
-        android:id="@+id/smsRoamingSwitch" style="@style/SetupText" android:layout_marginTop="4dp"
-        android:saveEnabled="false" android:switchPadding="8dp"
-        android:minHeight="48dp" android:text="@string/sms_roaming_title" />
 </LinearLayout>

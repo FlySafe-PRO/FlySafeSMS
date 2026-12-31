@@ -12,7 +12,6 @@ import android.provider.Telephony;
 import android.telephony.SmsManager;
 import android.telephony.SmsMessage;
 import android.telephony.SubscriptionManager;
-import android.telephony.TelephonyManager;
 
 import androidx.core.content.ContextCompat;
 
@@ -55,26 +54,38 @@ public class SmsReceiver extends BroadcastReceiver {
 
             SmsRequest request = SmsRequest.parse(body.toString());
             if (request == null) {
-                return;
+                AutomationRule custom = AutomationRules.match(context, sender, body.toString());
+                if (custom == null) {
+                    return;
+                }
+                request = SmsRequest.forRule(custom.id);
+                // Reply to the number the pilot entered, never to a similar one.
+                sender = custom.phone;
             }
             if (!isAuthorized(context, request.uid, request.code)) {
                 Util.log("Emergency SMS request rejected by sharing settings");
                 return;
             }
+            AutomationRule rule = AutomationRules.find(context, request.ruleId());
+            if (rule == null || !AutomationRules.conditionsMet(context, rule)) {
+                Util.log("Emergency SMS request does not meet the rule's conditions");
+                return;
+            }
 
             int subscriptionId = intent.getIntExtra(SubscriptionManager.EXTRA_SUBSCRIPTION_INDEX,
                     intent.getIntExtra("subscription", SubscriptionManager.INVALID_SUBSCRIPTION_ID));
-            if ("LastKnownLocation".equals(request.type)) {
-                sendLocation(context, sender, subscriptionId, LocationResponder.lastKnown(context));
+            boolean fresh = !"LastKnownLocation".equals(request.type);
+            if (!fresh && !rule.hasAlarm()) {
+                sendLocation(context, sender, subscriptionId, LocationResponder.lastKnown(context), rule);
                 return;
             }
 
             try {
                 ContextCompat.startForegroundService(context,
-                        EmergencyReplyService.newIntent(context, sender, subscriptionId, request.uid, request.code));
+                        EmergencyReplyService.newIntent(context, sender, subscriptionId, request.uid, request.code, fresh));
             } catch (IllegalStateException | SecurityException e) {
                 Util.log("Android prevented starting a fresh emergency location fix");
-                sendLocation(context, sender, subscriptionId, LocationResponder.lastKnown(context));
+                sendLocation(context, sender, subscriptionId, LocationResponder.lastKnown(context), rule);
             }
         } catch (RuntimeException e) {
             Util.log("Emergency SMS request failed: " + e.getClass().getSimpleName());
@@ -82,18 +93,17 @@ public class SmsReceiver extends BroadcastReceiver {
     }
 
     static boolean canReply(Context context) {
-        if (!Util.getBoolean(context, "pref_sms_loc", true)
-                || PrivatePref.getString(context, "user", "").isEmpty()
-                || ContextCompat.checkSelfPermission(context, Manifest.permission.SEND_SMS)
-                    != PackageManager.PERMISSION_GRANTED) {
-            return false;
-        }
-        TelephonyManager telephony = context.getSystemService(TelephonyManager.class);
-        return telephony == null || !telephony.isNetworkRoaming()
-                || Util.getBoolean(context, "pref_sms_roaming", true);
+        return Util.getBoolean(context, "pref_sms_loc", true)
+                && !PrivatePref.getString(context, "user", "").isEmpty()
+                && ContextCompat.checkSelfPermission(context, Manifest.permission.SEND_SMS)
+                    == PackageManager.PERMISSION_GRANTED;
     }
 
     static boolean isAuthorized(Context context, String uid, String code) {
+        if (SmsRequest.RULE.equals(uid)) {
+            AutomationRule rule = AutomationRules.find(context, code);
+            return rule != null && !rule.isDefault() && rule.enabled;
+        }
         if (SmsRequest.LOCAL.equals(uid)) {
             return code != null && code.equals(LocalCode.read(context));
         }
@@ -110,7 +120,8 @@ public class SmsReceiver extends BroadcastReceiver {
         return false;
     }
 
-    static void sendLocation(Context context, String phone, int subscriptionId, Location location) {
+    static void sendLocation(Context context, String phone, int subscriptionId, Location location,
+                             AutomationRule rule) {
         if (location == null) {
             Util.log("Emergency SMS reply skipped: no location available");
             return;
@@ -125,7 +136,7 @@ public class SmsReceiver extends BroadcastReceiver {
                 sms = subscriptionId >= 0 ? SmsManager.getSmsManagerForSubscriptionId(subscriptionId)
                         : SmsManager.getDefault();
             }
-            String text = SmsFormatter.formatLocation(location);
+            String text = SmsFormatter.formatReply(location, rule.battery ? AutomationRules.charge(context) : -1);
             ArrayList<String> parts = sms.divideMessage(text);
             if (parts.size() == 1) {
                 sms.sendTextMessage(phone, null, text, SmsReplyResultReceiver.callback(context), null);

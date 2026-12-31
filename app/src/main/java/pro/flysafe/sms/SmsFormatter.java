@@ -21,6 +21,15 @@ public class SmsFormatter {
                 time;
     }
 
+    /** The charge goes last so existing clients still parse the location. Negative means leave it out. */
+    static String formatReply(Location location, int charge) {
+        return formatLocation(location) + batterySuffix(charge);
+    }
+
+    static String batterySuffix(int charge) {
+        return charge < 0 ? "" : " BAT: " + charge + "%";
+    }
+
     private static String heading(double x) {
         if (x > 0) {
             // Convert bearing degrees to compass abbreviation.

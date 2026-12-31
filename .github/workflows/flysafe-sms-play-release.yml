@@ -41,13 +41,15 @@ jobs:
           export FLYSAFE_SMS_KEY_PASSWORD="${{ secrets.FLYSAFE_SMS_KEY_PASSWORD }}"
           # Use Google's Maven Central mirror to avoid shared-runner rate limits.
           sed -i 's#mavenCentral()#maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }#g' build.gradle
-          ./gradlew :app:testDebugUnitTest :app:bundleRelease
+          ./gradlew :app:testDebugUnitTest :app:bundleRelease :app:assembleRelease
 
       - name: Save signed release bundle
         uses: actions/upload-artifact@v4
         with:
           name: flysafe-sms-release
-          path: app/build/outputs/bundle/release/*.aab
+          path: |
+            app/build/outputs/bundle/release/*.aab
+            app/build/outputs/apk/release/*.apk
 
       # A published GitHub release goes straight to production (submitted for Google review).
       # If Play refuses that, e.g. the service account lacks production release rights,

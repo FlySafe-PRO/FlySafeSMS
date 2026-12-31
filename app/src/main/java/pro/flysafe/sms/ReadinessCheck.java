@@ -103,7 +103,7 @@ final class ReadinessCheck {
                     R.string.check_battery_action, Action.BATTERY_SETTINGS));
         }
 
-        if (!friendCanRequest && LocalCode.read(ctx) == null) {
+        if (!friendCanRequest && LocalCode.read(ctx) == null && !AutomationRules.hasActiveCustom(ctx)) {
             issues.add(issue(ctx, Level.INFO, R.string.check_nobody_title, R.string.check_nobody_body,
                     0, Action.NONE));
         }

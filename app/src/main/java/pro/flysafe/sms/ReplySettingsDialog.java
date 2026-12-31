@@ -30,23 +30,14 @@ final class ReplySettingsDialog {
         dialog.show();
     }
 
-    // The main screen and the menu edit the same rule, including the roaming condition.
+    // The main screen and the menu share this switch. It pauses every rule.
     static void bind(View root, Runnable onChanged) {
         Context ctx = root.getContext();
         SwitchMaterial enabled = root.findViewById(R.id.smsEnabledSwitch);
-        SwitchMaterial roaming = root.findViewById(R.id.smsRoamingSwitch);
         enabled.setOnCheckedChangeListener(null);
-        roaming.setOnCheckedChangeListener(null);
         enabled.setChecked(Util.getBoolean(ctx, "pref_sms_loc", true));
-        roaming.setChecked(Util.getBoolean(ctx, "pref_sms_roaming", true));
-        roaming.setEnabled(enabled.isChecked());
         enabled.setOnCheckedChangeListener((button, checked) -> {
             Util.save(ctx, "pref_sms_loc", checked);
-            roaming.setEnabled(checked);
-            onChanged.run();
-        });
-        roaming.setOnCheckedChangeListener((button, checked) -> {
-            Util.save(ctx, "pref_sms_roaming", checked);
             onChanged.run();
         });
     }
